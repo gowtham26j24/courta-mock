@@ -8,13 +8,25 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   ThemeController themeController;
+  StorageService? storage;
+  var onboardingCompleted = false;
+
   try {
-    final storage = await StorageService.init();
+    storage = await StorageService.init();
+    onboardingCompleted = storage.isOnboardingComplete();
     themeController = ThemeController(storage: storage);
     await themeController.load();
   } catch (_) {
     themeController = ThemeController();
   }
 
-  runApp(CourtaApp(themeController: themeController));
+  runApp(
+    CourtaApp(
+      themeController: themeController,
+      onboardingCompleted: onboardingCompleted,
+      onOnboardingComplete: () async {
+        await storage?.setOnboardingComplete(true);
+      },
+    ),
+  );
 }

@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 2 (Splash Screen)`
+> **Status:** `In Progress — Prompt 3 (Onboarding Screen)`
 
 ---
 
@@ -26,9 +26,18 @@ This initial setup milestone establishes the application foundation: brand-ready
 ### Prompt 2 — Splash Screen & Navigation Flow
 - **Custom Brand Logo (`CourtaLogo`):** Crisp, vector-painted geometric Courta emblem with inverted and shadow variants, reused consistently across the splash screen, compact app bar, and expanded navigation rail.
 - **Animated Splash Screen (`SplashScreen`):** Full-screen gradient backdrop with subtle ambient rings, staggered logo scale/fade + pulsing halo, slide-in app name and tagline, pulsing 3-dot indicator, animated progress bar, and live loading status text.
-- **Clean Route Navigation:** Launches at `AppRoutes.splash` (`/`), replaces the route with `AppRoutes.home` (`/home`) via `pushReplacementNamed` using a smooth fade/scale `PageRouteBuilder` transition so back navigation never returns to the splash screen.
+- **Clean Route Navigation:** Launches at `AppRoutes.splash` (`/`), routes first-time users to `AppRoutes.onboarding` (`/onboarding`) and returning users straight to `AppRoutes.home` (`/home`) via `pushReplacementNamed` with a smooth fade/scale `PageRouteBuilder` transition so back navigation never returns to the splash screen.
 - **Tab Back-Button Handling:** `PopScope` inside `AppShell` returns users from secondary tabs to `Home` before exiting the app.
-- **Widget Tests:** Updated coverage in `Source-Code/test/widget_test.dart` for splash display, automatic transition to home, compact bottom bar, wide navigation rail switching, and theme mode updates.
+
+### Prompt 3 — Onboarding Screen
+- **Three Guided Learning Pages (`OnboardingScreen`):**
+  1. **Court Terms (`Master Court Terms`)** — Plain-language courtroom vocabulary, roles, and context-rich examples.
+  2. **Legal Awareness (`Build Legal Awareness`)** — Fundamental rights, step-by-step legal procedures, and everyday legal clarity.
+  3. **Learning Activities (`Learn by Doing`)** — Interactive quizzes, mock case scenarios, and progress milestones.
+- **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
+- **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
+- **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+- **Widget Tests:** Coverage in `Source-Code/test/widget_test.dart` for first-time vs. returning splash routing, **Next** / **Get Started** progression through all 3 pages, **Skip** flow, responsive navigation shell, and theme switching.
 
 ---
 
@@ -60,13 +69,15 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │       ├── app_constants.dart    # App metadata, keys & breakpoints
 │   │   │       └── app_spacing.dart      # Spacing & border radius tokens
 │   │   ├── models/
-│   │   │   └── nav_destination_item.dart # Adaptive navigation item model
+│   │   │   ├── nav_destination_item.dart # Adaptive navigation item model
+│   │   │   └── onboarding_page_item.dart # Onboarding slide data model
 │   │   ├── providers/
 │   │   │   └── theme_controller.dart     # Light/dark/system theme state
 │   │   ├── routes/
 │   │   │   └── app_routes.dart           # Centralized route configuration
 │   │   ├── screens/
 │   │   │   ├── splash_screen.dart        # Animated launch screen & loader
+│   │   │   ├── onboarding_screen.dart    # 3-page responsive onboarding flow
 │   │   │   ├── app_shell.dart            # Adaptive NavigationBar / NavigationRail shell
 │   │   │   ├── home_screen.dart          # Overview dashboard
 │   │   │   ├── explore_screen.dart       # Modular workspace overview
@@ -87,7 +98,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │       ├── section_header.dart       # Section heading with optional action
 │   │       └── stat_card.dart            # Summary metric card
 │   ├── test/
-│   │   └── widget_test.dart              # Splash, navigation & theme widget tests
+│   │   └── widget_test.dart              # Splash, onboarding, nav & theme tests
 │   └── pubspec.yaml                      # Package metadata & dependencies
 ├── apk/                                  # Compiled release APK/AAB output
 ├── assets/

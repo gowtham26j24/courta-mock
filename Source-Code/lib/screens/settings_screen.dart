@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/constants/app_spacing.dart';
 import '../providers/theme_controller.dart';
+import '../routes/app_routes.dart';
 import '../utils/responsive.dart';
 import '../widgets/responsive_center.dart';
 import '../widgets/section_header.dart';
@@ -115,6 +116,20 @@ class SettingsScreen extends StatelessWidget {
                             },
                           ),
                         ),
+                      ),
+                      const Divider(),
+                      ListTile(
+                        leading: Icon(
+                          Icons.school_outlined,
+                          color: colors.tertiary,
+                        ),
+                        title: const Text('Replay onboarding'),
+                        subtitle: const Text(
+                          'Review court terms, legal awareness & activities',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => Navigator.of(context)
+                            .pushReplacementNamed(AppRoutes.onboarding),
                       ),
                       const Divider(),
                       ListTile(

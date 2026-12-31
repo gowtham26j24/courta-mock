@@ -20,4 +20,12 @@ class StorageService {
   /// Persists the selected theme mode name.
   Future<bool> setThemeMode(String mode) =>
       _prefs.setString(AppConstants.themeModeKey, mode);
+
+  /// Whether the user has already completed or skipped onboarding.
+  bool isOnboardingComplete() =>
+      _prefs.getBool(AppConstants.onboardingCompleteKey) ?? false;
+
+  /// Persists the onboarding completion flag.
+  Future<bool> setOnboardingComplete(bool value) =>
+      _prefs.setBool(AppConstants.onboardingCompleteKey, value);
 }
