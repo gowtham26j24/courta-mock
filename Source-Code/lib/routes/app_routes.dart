@@ -68,7 +68,9 @@ abstract final class AppRoutes {
       case courtTerms:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const CourtTermsScreen(),
+          builder: (_) => CourtTermsScreen(
+            savedTermsController: savedTermsController,
+          ),
         );
       case courtStructure:
         return MaterialPageRoute<void>(

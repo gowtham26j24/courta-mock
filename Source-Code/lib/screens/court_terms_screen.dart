@@ -3,13 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
+import '../providers/saved_terms_controller.dart';
 import '../theme/app_colors.dart';
 import '../utils/navigation_helpers.dart';
 import '../widgets/responsive_center.dart';
 
 /// Dedicated Court Terminology page with search, tag chips, and detailed sheets.
 class CourtTermsScreen extends StatefulWidget {
-  const CourtTermsScreen({super.key});
+  const CourtTermsScreen({super.key, this.savedTermsController});
+
+  final SavedTermsController? savedTermsController;
 
   @override
   State<CourtTermsScreen> createState() => _CourtTermsScreenState();
@@ -199,10 +202,35 @@ class _CourtTermsScreenState extends State<CourtTermsScreen> {
                               style: theme.textTheme.bodyMedium,
                             ),
                           ),
-                          trailing: Icon(
-                            Icons.chevron_right_rounded,
-                            color: colors.onSurfaceVariant,
-                          ),
+                          trailing: widget.savedTermsController == null
+                              ? Icon(
+                                  Icons.chevron_right_rounded,
+                                  color: colors.onSurfaceVariant,
+                                )
+                              : ListenableBuilder(
+                                  listenable: widget.savedTermsController!,
+                                  builder: (context, _) {
+                                    final isSaved = widget
+                                        .savedTermsController!
+                                        .isSaved(term.id);
+                                    return IconButton(
+                                      tooltip: isSaved
+                                          ? 'Remove bookmark'
+                                          : 'Bookmark term',
+                                      icon: Icon(
+                                        isSaved
+                                            ? Icons.bookmark_rounded
+                                            : Icons.bookmark_border_rounded,
+                                        color: isSaved
+                                            ? accent
+                                            : colors.onSurfaceVariant,
+                                      ),
+                                      onPressed: () => widget
+                                          .savedTermsController!
+                                          .toggle(term.id),
+                                    );
+                                  },
+                                ),
                           onTap: () => openTermDetail(context, term),
                         ),
                       ),

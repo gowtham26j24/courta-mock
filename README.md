@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 17 (Flashcards)`
+> **Status:** `In Progress — Prompt 18 (Bookmark System)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 18 — Bookmark System
+- **Permanent Bookmark Storage (`SavedTermsController` + `StorageService`):** Saves and removes bookmarked term IDs permanently via `SharedPreferences`.
+- **Bookmark Anywhere:** Users can toggle bookmarks directly from **Court Terms** rows, inside **Term Details**, and manage or remove them in the **Saved** tab.
+
 ### Prompt 17 — Flashcards
 - **Interactive Flashcards (`FlashcardsScreen`):** 3D animated flip cards showing a **court term** on the front and its **plain-language meaning + example** on the back.
 - **Working Controls:** Tap the card or press **Flip Card** / **Show Term** to flip, and use **Previous** / **Next** buttons to navigate through all legal terms with a live progress bar.
