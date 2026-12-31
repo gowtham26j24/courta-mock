@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 18 (Bookmark System)`
+> **Status:** `In Progress — Prompt 19 (Learning Progress)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 19 — Learning Progress
+- **Progress Dashboard (`ProgressScreen`):** Displays overall learning progress bar & percentage, summary stat cards (**Completed**, **Best Quiz**, **Quizzes Taken**), category-by-category completion bars, and recent quiz scores.
+- **Automatic Persistence (`ProgressController` + `StorageService`):** Opening any topic in `TermDetailScreen` automatically marks it completed, and finishing a `QuizScreen` run automatically records the score permanently via `SharedPreferences`.
+- **Route & Profile Wiring:** Registered `/progress` in `AppRoutes` and added a **Learning progress** link on the **Profile** tab.
+
 ### Prompt 18 — Bookmark System
 - **Permanent Bookmark Storage (`SavedTermsController` + `StorageService`):** Saves and removes bookmarked term IDs permanently via `SharedPreferences`.
 - **Bookmark Anywhere:** Users can toggle bookmarks directly from **Court Terms** rows, inside **Term Details**, and manage or remove them in the **Saved** tab.
@@ -152,6 +157,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── nav_destination_item.dart # Adaptive navigation item model
 │   │   │   └── onboarding_page_item.dart # Onboarding slide data model
 │   │   ├── providers/
+│   │   │   ├── progress_controller.dart  # Completed topics & quiz score state
 │   │   │   ├── saved_terms_controller.dart # Persisted bookmarked term IDs
 │   │   │   └── theme_controller.dart     # Light/dark/system theme state
 │   │   ├── routes/
@@ -175,6 +181,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── quiz_results_screen.dart  # Quiz score, answers & explanations
 │   │   │   ├── flashcards_screen.dart    # Interactive 3D flip flashcards
+│   │   │   ├── progress_screen.dart      # Learning progress & quiz score dashboard
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed
 │   │   │   └── settings_screen.dart      # Profile tab: theme & app info

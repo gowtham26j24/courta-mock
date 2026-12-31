@@ -8,6 +8,8 @@ abstract final class AppConstants {
   static const String themeModeKey = 'courta_theme_mode';
   static const String onboardingCompleteKey = 'courta_onboarding_complete';
   static const String savedTermIdsKey = 'courta_saved_term_ids';
+  static const String completedTopicIdsKey = 'courta_completed_topic_ids';
+  static const String quizScoresKey = 'courta_quiz_scores';
 
   // Responsive layout breakpoints (logical pixels)
   static const double compactBreakpoint = 600;

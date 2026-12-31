@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
+import '../providers/progress_controller.dart';
 import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
 import '../screens/app_shell.dart';
@@ -12,6 +13,7 @@ import '../screens/court_terms_screen.dart';
 import '../screens/flashcards_screen.dart';
 import '../screens/legal_rights_screen.dart';
 import '../screens/onboarding_screen.dart';
+import '../screens/progress_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/real_life_examples_screen.dart';
 import '../screens/responsibilities_screen.dart';
@@ -32,6 +34,7 @@ abstract final class AppRoutes {
   static const String responsibilities = '/responsibilities';
   static const String termDetail = '/term-detail';
   static const String quiz = '/quiz';
+  static const String progress = '/progress';
   static const String flashcards = '/flashcards';
   static const String realLifeExamples = '/real-life-examples';
   static const String scenarios = '/scenarios';
@@ -40,6 +43,7 @@ abstract final class AppRoutes {
     RouteSettings settings, {
     required ThemeController themeController,
     required SavedTermsController savedTermsController,
+    required ProgressController progressController,
     bool onboardingCompleted = false,
     Future<void> Function()? onOnboardingComplete,
   }) {
@@ -101,12 +105,22 @@ abstract final class AppRoutes {
           builder: (_) => TermDetailScreen(
             entry: entry,
             savedTermsController: savedTermsController,
+            progressController: progressController,
           ),
         );
       case quiz:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const QuizScreen(),
+          builder: (_) => QuizScreen(
+            progressController: progressController,
+          ),
+        );
+      case progress:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => ProgressScreen(
+            progressController: progressController,
+          ),
         );
       case flashcards:
         return MaterialPageRoute<void>(

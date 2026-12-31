@@ -3,23 +3,42 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
+import '../providers/progress_controller.dart';
 import '../providers/saved_terms_controller.dart';
 import '../theme/app_colors.dart';
 import '../widgets/responsive_center.dart';
 
 /// Dedicated full-page detail view for a legal term or guide entry.
-class TermDetailScreen extends StatelessWidget {
+class TermDetailScreen extends StatefulWidget {
   const TermDetailScreen({
     super.key,
     required this.entry,
     required this.savedTermsController,
+    this.progressController,
   });
 
   final LearningEntry entry;
   final SavedTermsController savedTermsController;
+  final ProgressController? progressController;
+
+  @override
+  State<TermDetailScreen> createState() => _TermDetailScreenState();
+}
+
+class _TermDetailScreenState extends State<TermDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Automatically mark this topic completed once opened.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.progressController?.markTopicCompleted(widget.entry.id);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final entry = widget.entry;
+    final savedTermsController = widget.savedTermsController;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final category = CourtaData.categoryById(entry.categoryId);

@@ -36,4 +36,20 @@ class StorageService {
   /// Persists the list of saved/bookmarked term IDs.
   Future<bool> setSavedTermIds(List<String> ids) =>
       _prefs.setStringList(AppConstants.savedTermIdsKey, ids);
+
+  /// Reads the list of completed topic IDs.
+  List<String> getCompletedTopicIds() =>
+      _prefs.getStringList(AppConstants.completedTopicIdsKey) ?? const [];
+
+  /// Persists the list of completed topic IDs.
+  Future<bool> setCompletedTopicIds(List<String> ids) =>
+      _prefs.setStringList(AppConstants.completedTopicIdsKey, ids);
+
+  /// Reads saved quiz score records (encoded as `"score/total"`).
+  List<String> getQuizScores() =>
+      _prefs.getStringList(AppConstants.quizScoresKey) ?? const [];
+
+  /// Persists quiz score records.
+  Future<bool> setQuizScores(List<String> scores) =>
+      _prefs.setStringList(AppConstants.quizScoresKey, scores);
 }

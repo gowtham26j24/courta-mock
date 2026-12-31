@@ -2,13 +2,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
+import '../providers/progress_controller.dart';
 import '../theme/app_colors.dart';
 import '../widgets/responsive_center.dart';
 import 'quiz_results_screen.dart';
 
 /// Interactive multiple-choice quiz reinforcing court terms and awareness.
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+  const QuizScreen({super.key, this.progressController});
+
+  final ProgressController? progressController;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -41,6 +44,10 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _nextQuestion() {
     if (_questionIndex + 1 >= CourtaData.quizQuestions.length) {
+      widget.progressController?.recordQuizScore(
+        _score,
+        CourtaData.quizQuestions.length,
+      );
       setState(() => _finished = true);
       return;
     }

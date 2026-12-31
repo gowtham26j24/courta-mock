@@ -120,6 +120,20 @@ class SettingsScreen extends StatelessWidget {
                       const Divider(),
                       ListTile(
                         leading: Icon(
+                          Icons.insights_outlined,
+                          color: colors.primary,
+                        ),
+                        title: const Text('Learning progress'),
+                        subtitle: const Text(
+                          'View completed topics, quiz scores & stats',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () => Navigator.of(context)
+                            .pushNamed(AppRoutes.progress),
+                      ),
+                      const Divider(),
+                      ListTile(
+                        leading: Icon(
                           Icons.school_outlined,
                           color: colors.tertiary,
                         ),

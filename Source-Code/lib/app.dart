@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/constants/app_constants.dart';
+import 'providers/progress_controller.dart';
 import 'providers/saved_terms_controller.dart';
 import 'providers/theme_controller.dart';
 import 'routes/app_routes.dart';
@@ -12,6 +13,7 @@ class CourtaApp extends StatefulWidget {
     super.key,
     this.themeController,
     this.savedTermsController,
+    this.progressController,
     this.initialRoute = AppRoutes.splash,
     this.onboardingCompleted = false,
     this.onOnboardingComplete,
@@ -19,6 +21,7 @@ class CourtaApp extends StatefulWidget {
 
   final ThemeController? themeController;
   final SavedTermsController? savedTermsController;
+  final ProgressController? progressController;
   final String initialRoute;
   final bool onboardingCompleted;
   final Future<void> Function()? onOnboardingComplete;
@@ -30,8 +33,10 @@ class CourtaApp extends StatefulWidget {
 class _CourtaAppState extends State<CourtaApp> {
   late final ThemeController _themeController;
   late final SavedTermsController _savedTermsController;
+  late final ProgressController _progressController;
   late final bool _ownsThemeController;
   late final bool _ownsSavedController;
+  late final bool _ownsProgressController;
   late bool _onboardingCompleted;
 
   @override
@@ -39,9 +44,11 @@ class _CourtaAppState extends State<CourtaApp> {
     super.initState();
     _ownsThemeController = widget.themeController == null;
     _ownsSavedController = widget.savedTermsController == null;
+    _ownsProgressController = widget.progressController == null;
     _themeController = widget.themeController ?? ThemeController();
     _savedTermsController =
         widget.savedTermsController ?? SavedTermsController();
+    _progressController = widget.progressController ?? ProgressController();
     _onboardingCompleted = widget.onboardingCompleted;
   }
 
@@ -57,6 +64,9 @@ class _CourtaAppState extends State<CourtaApp> {
     }
     if (_ownsSavedController) {
       _savedTermsController.dispose();
+    }
+    if (_ownsProgressController) {
+      _progressController.dispose();
     }
     super.dispose();
   }
@@ -77,6 +87,7 @@ class _CourtaAppState extends State<CourtaApp> {
             settings,
             themeController: _themeController,
             savedTermsController: _savedTermsController,
+            progressController: _progressController,
             onboardingCompleted: _onboardingCompleted,
             onOnboardingComplete: _handleOnboardingComplete,
           ),
