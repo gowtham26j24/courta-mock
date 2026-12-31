@@ -22,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
     final sizeClass = Responsive.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: const Text('Profile')),
       body: SafeArea(
         child: SingleChildScrollView(
           child: ResponsiveCenter(

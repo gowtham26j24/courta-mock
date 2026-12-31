@@ -71,17 +71,14 @@ void main() {
       ),
     );
 
-    // Page 1: Court Terms
     expect(find.text('Master Court Terms'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
-    // Page 2: Legal Awareness
     expect(find.text('Build Legal Awareness'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
-    // Page 3: Learning Activities
     expect(find.text('Learn by Doing'), findsOneWidget);
     expect(find.text('Get Started'), findsOneWidget);
 
@@ -121,7 +118,9 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('Compact viewport renders bottom navigation bar', (tester) async {
+  testWidgets('Compact viewport renders 5-tab bottom navigation bar', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -134,9 +133,10 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore'), findsWidgets);
-    expect(find.text('Activity'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
   });
 
   testWidgets('Wide viewport renders extended navigation rail', (tester) async {
@@ -153,7 +153,9 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
   });
 
-  testWidgets('Navigation switches tabs and updates theme mode', (tester) async {
+  testWidgets('All 5 bottom navigation tabs switch screens and update theme', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -169,14 +171,24 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
+    expect(find.text('All categories'), findsOneWidget);
 
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.text('Test your knowledge'), findsOneWidget);
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved items yet'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
     expect(find.text('Theme mode'), findsOneWidget);
 
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
-
     expect(controller.themeMode, ThemeMode.dark);
   });
 }

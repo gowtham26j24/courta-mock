@@ -6,12 +6,13 @@ import '../models/nav_destination_item.dart';
 import '../providers/theme_controller.dart';
 import '../utils/responsive.dart';
 import '../widgets/courta_logo.dart';
-import 'activity_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
+import 'practice_screen.dart';
+import 'saved_screen.dart';
 import 'settings_screen.dart';
 
-/// Adaptive root shell providing bottom bar (mobile) or rail (tablet/desktop).
+/// Adaptive root shell with 5 tabs: Home, Learn, Practice, Saved, and Profile.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.themeController});
 
@@ -29,25 +30,31 @@ class _AppShellState extends State<AppShell> {
       label: 'Home',
       icon: Icons.home_outlined,
       selectedIcon: Icons.home_rounded,
-      tooltip: 'Overview dashboard',
+      tooltip: 'Home dashboard',
     ),
     NavDestinationItem(
-      label: 'Explore',
-      icon: Icons.grid_view_outlined,
-      selectedIcon: Icons.grid_view_rounded,
-      tooltip: 'Modules and workspace',
+      label: 'Learn',
+      icon: Icons.menu_book_outlined,
+      selectedIcon: Icons.menu_book_rounded,
+      tooltip: 'Browse court terms & guides',
     ),
     NavDestinationItem(
-      label: 'Activity',
-      icon: Icons.history_outlined,
-      selectedIcon: Icons.history_rounded,
-      tooltip: 'Recent activity',
+      label: 'Practice',
+      icon: Icons.quiz_outlined,
+      selectedIcon: Icons.quiz_rounded,
+      tooltip: 'Quizzes & scenarios',
     ),
     NavDestinationItem(
-      label: 'Settings',
-      icon: Icons.tune_outlined,
-      selectedIcon: Icons.tune_rounded,
-      tooltip: 'Appearance and preferences',
+      label: 'Saved',
+      icon: Icons.bookmark_border_rounded,
+      selectedIcon: Icons.bookmark_rounded,
+      tooltip: 'Saved terms & guides',
+    ),
+    NavDestinationItem(
+      label: 'Profile',
+      icon: Icons.person_outline_rounded,
+      selectedIcon: Icons.person_rounded,
+      tooltip: 'Profile & settings',
     ),
   ];
 
@@ -66,11 +73,12 @@ class _AppShellState extends State<AppShell> {
     final pages = <Widget>[
       HomeScreen(
         onExploreTap: () => _selectTab(1),
-        onSettingsTap: () => _selectTab(3),
+        onSettingsTap: () => _selectTab(4),
         themeController: widget.themeController,
       ),
       const ExploreScreen(),
-      ActivityScreen(onExploreTap: () => _selectTab(1)),
+      const PracticeScreen(),
+      SavedScreen(onLearnTap: () => _selectTab(1)),
       SettingsScreen(themeController: widget.themeController),
     ];
 
@@ -155,8 +163,8 @@ class _BrandRailHeader extends StatelessWidget {
     const badge = CourtaLogo(size: 40);
 
     if (!extended) {
-      return Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xl),
+      return const Padding(
+        padding: EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xl),
         child: badge,
       );
     }

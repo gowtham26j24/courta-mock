@@ -18,7 +18,7 @@ class ExploreScreen extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Explore')),
+      appBar: AppBar(title: const Text('Learn')),
       body: SafeArea(
         child: SingleChildScrollView(
           child: ResponsiveCenter(

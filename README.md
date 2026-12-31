@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 3 (Onboarding Screen)`
+> **Status:** `In Progress — Prompt 5 (Bottom Navigation)`
 
 ---
 
@@ -37,7 +37,21 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
-- **Widget Tests:** Coverage in `Source-Code/test/widget_test.dart` for first-time vs. returning splash routing, **Next** / **Get Started** progression through all 3 pages, **Skip** flow, responsive navigation shell, and theme switching.
+### Prompt 4 — Home Screen
+- **Welcome Banner & Search:** Branded welcome card with quick actions (**Explore glossary**, **Take daily quiz**) and a live search bar filtering court terms, categories, and shortcuts in real time.
+- **Categories & Shortcuts:** Responsive grids for `Court Terms`, `Legal Awareness`, `Court Procedures`, and `Rights & Duties`, plus quick-launch shortcuts (`Glossary A–Z`, `Daily Quiz`, `Case Scenarios`, `Legal Rights Guide`).
+- **Connected Destinations:** Every button and card opens its real target screen (`CategoryDetailScreen` with inline filter & detail bottom sheet, `QuizScreen`, or `ScenariosScreen`).
+- **Curated Offline Data:** Structured domain models in `lib/models/learning_item.dart` and offline content in `lib/core/data/courta_data.dart`.
+
+### Prompt 5 — Bottom Navigation
+- **Five Primary Tabs (`AppShell`):**
+  1. **Home** — Welcome banner, live search, categories, shortcuts, and term of the day.
+  2. **Learn** — Full category library and interactive activities overview.
+  3. **Practice** — Quick access to the **Daily Quiz** and **Case Scenarios**.
+  4. **Saved** — Bookmarked terms and guides with an empty-state shortcut to **Learn**.
+  5. **Profile** — Appearance theme switcher, replay onboarding, layout diagnostics, and app info.
+- **Adaptive & Back-Button Safe:** Uses Material 3 `NavigationBar` on compact screens and `NavigationRail` on tablet/desktop viewports, with `PopScope` returning secondary tabs to **Home** before exiting.
+- **Widget Tests:** Updated coverage in `Source-Code/test/widget_test.dart` for all 5 navigation tabs alongside splash, onboarding, responsive shell, and theme switching.
 
 ---
 
@@ -78,11 +92,16 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   ├── screens/
 │   │   │   ├── splash_screen.dart        # Animated launch screen & loader
 │   │   │   ├── onboarding_screen.dart    # 3-page responsive onboarding flow
-│   │   │   ├── app_shell.dart            # Adaptive NavigationBar / NavigationRail shell
-│   │   │   ├── home_screen.dart          # Overview dashboard
-│   │   │   ├── explore_screen.dart       # Modular workspace overview
-│   │   │   ├── activity_screen.dart      # Empty-state activity feed
-│   │   │   └── settings_screen.dart      # Theme switcher & layout diagnostics
+│   │   │   ├── app_shell.dart            # 5-tab adaptive NavigationBar / Rail shell
+│   │   │   ├── home_screen.dart          # Welcome, search, categories & shortcuts
+│   │   │   ├── explore_screen.dart       # Learn tab: all categories & activities
+│   │   │   ├── practice_screen.dart      # Practice tab: quiz & scenarios hub
+│   │   │   ├── saved_screen.dart         # Saved tab: bookmarked items view
+│   │   │   ├── category_detail_screen.dart # Filterable category entries
+│   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
+│   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
+│   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed
+│   │   │   └── settings_screen.dart      # Profile tab: theme & app info
 │   │   ├── services/
 │   │   │   └── storage_service.dart      # SharedPreferences persistence wrapper
 │   │   ├── theme/
