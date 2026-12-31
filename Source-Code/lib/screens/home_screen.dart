@@ -34,6 +34,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
+  int _dailyOffset = 0;
 
   @override
   void dispose() {
@@ -207,15 +208,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: AppSpacing.xxl),
 
-                  // Term of the day spotlight
+                  // Daily learning spotlight (rotates by date & refreshes manually)
                   _TermSpotlightCard(
-                    entry: CourtaData.termOfTheDay,
-                    onReadMore: () =>
-                        openTermDetail(context, CourtaData.termOfTheDay),
-                    onOpenGlossary: () => openCategory(
-                      context,
-                      CourtaData.categoryById(CourtaData.legalTermsId),
+                    entry: CourtaData.dailyTermForDate(
+                      DateTime.now(),
+                      offset: _dailyOffset,
                     ),
+                    onRefresh: () => setState(() => _dailyOffset++),
+                    onReadMore: () => openTermDetail(
+                      context,
+                      CourtaData.dailyTermForDate(
+                        DateTime.now(),
+                        offset: _dailyOffset,
+                      ),
+                    ),
+                    onOpenGlossary: () => Navigator.of(context)
+                        .pushNamed(AppRoutes.courtTerms),
                   ),
                 ],
               ],
@@ -494,11 +502,13 @@ class _ShortcutCard extends StatelessWidget {
 class _TermSpotlightCard extends StatelessWidget {
   const _TermSpotlightCard({
     required this.entry,
+    required this.onRefresh,
     required this.onReadMore,
     required this.onOpenGlossary,
   });
 
   final LearningEntry entry;
+  final VoidCallback onRefresh;
   final VoidCallback onReadMore;
   final VoidCallback onOpenGlossary;
 
@@ -522,7 +532,7 @@ class _TermSpotlightCard extends StatelessWidget {
                 Icon(Icons.auto_awesome_outlined, size: 18, color: accent),
                 const SizedBox(width: AppSpacing.xs),
                 Text(
-                  'TERM OF THE DAY',
+                  'DAILY LEARNING',
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: accent,
                     letterSpacing: 0.9,
@@ -531,6 +541,16 @@ class _TermSpotlightCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(entry.tag, style: theme.textTheme.labelSmall),
+                IconButton(
+                  tooltip: 'Show another term',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: onRefresh,
+                  icon: Icon(
+                    Icons.refresh_rounded,
+                    size: 18,
+                    color: accent,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),

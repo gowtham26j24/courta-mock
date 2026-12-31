@@ -411,7 +411,15 @@ abstract final class CourtaData {
     );
   }
 
-  /// Featured spotlight term shown on the Home Screen.
-  static LearningEntry get termOfTheDay =>
-      entries.firstWhere((e) => e.categoryId == legalTermsId);
+  /// Featured spotlight term shown on the Home Screen (rotates daily).
+  static LearningEntry get termOfTheDay => dailyTermForDate(DateTime.now());
+
+  /// Returns a deterministic daily court term for [date] plus optional [offset].
+  static LearningEntry dailyTermForDate(DateTime date, {int offset = 0}) {
+    final terms = entriesForCategory(legalTermsId);
+    if (terms.isEmpty) return entries.first;
+    final dayOfYear = date.difference(DateTime(date.year, 1, 1)).inDays;
+    final index = (dayOfYear + offset).abs() % terms.length;
+    return terms[index];
+  }
 }

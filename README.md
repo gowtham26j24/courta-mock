@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 19 (Learning Progress)`
+> **Status:** `Completed — Prompt 20 (Daily Learning)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 20 — Daily Learning
+- **Date-Based Rotation (`CourtaData.dailyTermForDate`):** Automatically selects one featured court term and short explanation based on the current calendar day.
+- **Interactive Refresh & Navigation:** The **Daily Learning** card on **Home** includes a working **Refresh** button to cycle to another term, **Read example** (opens `TermDetailScreen`), and **Full glossary** (opens `CourtTermsScreen`).
+
 ### Prompt 19 — Learning Progress
 - **Progress Dashboard (`ProgressScreen`):** Displays overall learning progress bar & percentage, summary stat cards (**Completed**, **Best Quiz**, **Quizzes Taken**), category-by-category completion bars, and recent quiz scores.
 - **Automatic Persistence (`ProgressController` + `StorageService`):** Opening any topic in `TermDetailScreen` automatically marks it completed, and finishing a `QuizScreen` run automatically records the score permanently via `SharedPreferences`.
