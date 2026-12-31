@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 16 (Quiz Results)`
+> **Status:** `In Progress — Prompt 17 (Flashcards)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 17 — Flashcards
+- **Interactive Flashcards (`FlashcardsScreen`):** 3D animated flip cards showing a **court term** on the front and its **plain-language meaning + example** on the back.
+- **Working Controls:** Tap the card or press **Flip Card** / **Show Term** to flip, and use **Previous** / **Next** buttons to navigate through all legal terms with a live progress bar.
+- **Route & Practice Tab Wiring:** Registered `/flashcards` in `AppRoutes` and added a **Flashcards** button on the **Practice** tab.
+
 ### Prompt 16 — Quiz Results
 - **Detailed Results Page (`QuizResultsScreen`):** Displays overall score (`score / total` and percentage), pass/practice encouragement, and a full **Answer Review** list showing your answer, the correct answer, and plain-language explanations for every question.
 - **Working Controls:** **Retry Quiz** resets the quiz cleanly; **Back to Practice** returns to the previous screen.
@@ -165,6 +170,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── quiz_results_screen.dart  # Quiz score, answers & explanations
+│   │   │   ├── flashcards_screen.dart    # Interactive 3D flip flashcards
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed
 │   │   │   └── settings_screen.dart      # Profile tab: theme & app info

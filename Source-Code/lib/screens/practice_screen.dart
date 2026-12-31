@@ -162,6 +162,13 @@ class PracticeScreen extends StatelessWidget {
                           icon: const Icon(Icons.lightbulb_outline_rounded),
                           label: const Text('Real-Life Examples'),
                         ),
+                        const SizedBox(height: AppSpacing.sm),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.of(context)
+                              .pushNamed(AppRoutes.flashcards),
+                          icon: const Icon(Icons.style_outlined),
+                          label: const Text('Flashcards'),
+                        ),
                       ],
                     ),
                   ),

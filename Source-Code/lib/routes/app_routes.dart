@@ -9,6 +9,7 @@ import '../screens/category_detail_screen.dart';
 import '../screens/court_procedure_screen.dart';
 import '../screens/court_structure_screen.dart';
 import '../screens/court_terms_screen.dart';
+import '../screens/flashcards_screen.dart';
 import '../screens/legal_rights_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
@@ -31,6 +32,7 @@ abstract final class AppRoutes {
   static const String responsibilities = '/responsibilities';
   static const String termDetail = '/term-detail';
   static const String quiz = '/quiz';
+  static const String flashcards = '/flashcards';
   static const String realLifeExamples = '/real-life-examples';
   static const String scenarios = '/scenarios';
 
@@ -103,6 +105,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const QuizScreen(),
+        );
+      case flashcards:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const FlashcardsScreen(),
         );
       case realLifeExamples:
         return MaterialPageRoute<void>(
