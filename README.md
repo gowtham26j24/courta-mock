@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 15 (Practice Quiz)`
+> **Status:** `In Progress — Prompt 16 (Quiz Results)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 16 — Quiz Results
+- **Detailed Results Page (`QuizResultsScreen`):** Displays overall score (`score / total` and percentage), pass/practice encouragement, and a full **Answer Review** list showing your answer, the correct answer, and plain-language explanations for every question.
+- **Working Controls:** **Retry Quiz** resets the quiz cleanly; **Back to Practice** returns to the previous screen.
+
 ### Prompt 15 — Practice Quiz
 - **Interactive Multiple-Choice Quiz (`QuizScreen`):** Covers court terminology, legal rights, and courtroom responsibilities with live progress bar and score counter.
 - **Working Selection, Submission & Scoring:** Users select an option (highlighted before submission), tap **Submit Answer** to lock in their choice and reveal the explanation, and receive their final calculated score with **Try again** / **Back to Home** options.
@@ -160,6 +164,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── responsibilities_screen.dart # Citizen & courtroom duties page
 │   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
+│   │   │   ├── quiz_results_screen.dart  # Quiz score, answers & explanations
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed
 │   │   │   └── settings_screen.dart      # Profile tab: theme & app info

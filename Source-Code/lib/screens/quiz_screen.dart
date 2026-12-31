@@ -4,6 +4,7 @@ import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
 import '../theme/app_colors.dart';
 import '../widgets/responsive_center.dart';
+import 'quiz_results_screen.dart';
 
 /// Interactive multiple-choice quiz reinforcing court terms and awareness.
 class QuizScreen extends StatefulWidget {
@@ -19,6 +20,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _isSubmitted = false;
   int _score = 0;
   bool _finished = false;
+  final List<int?> _selectedAnswers = [];
 
   void _selectOption(int index) {
     if (_isSubmitted) return;
@@ -30,6 +32,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final question = CourtaData.quizQuestions[_questionIndex];
     setState(() {
       _isSubmitted = true;
+      _selectedAnswers.add(_selectedOption);
       if (_selectedOption == question.correctIndex) {
         _score++;
       }
@@ -55,6 +58,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _isSubmitted = false;
       _score = 0;
       _finished = false;
+      _selectedAnswers.clear();
     });
   }
 
@@ -64,20 +68,21 @@ class _QuizScreenState extends State<QuizScreen> {
     final colors = theme.colorScheme;
     final total = CourtaData.quizQuestions.length;
 
+    if (_finished) {
+      return QuizResultsScreen(
+        score: _score,
+        selectedAnswers: _selectedAnswers,
+        onRetry: _restart,
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Daily Quiz')),
       body: SafeArea(
         child: SingleChildScrollView(
           child: ResponsiveCenter(
             maxWidth: 720,
-            child: _finished
-                ? _QuizResultCard(
-                    score: _score,
-                    total: total,
-                    onRetry: _restart,
-                    onDone: () => Navigator.of(context).pop(),
-                  )
-                : _buildQuestionView(context, theme, colors, total),
+            child: _buildQuestionView(context, theme, colors, total),
           ),
         ),
       ),
