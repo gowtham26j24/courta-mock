@@ -391,6 +391,18 @@ abstract final class CourtaData {
     return entries.where((e) => e.categoryId == categoryId).toList();
   }
 
+  /// Searches entries by name, tag, description, or example keywords.
+  static List<LearningEntry> searchEntries(String query) {
+    final normalized = query.trim().toLowerCase();
+    if (normalized.isEmpty) return entries;
+    return entries.where((e) {
+      return e.title.toLowerCase().contains(normalized) ||
+          e.tag.toLowerCase().contains(normalized) ||
+          e.description.toLowerCase().contains(normalized) ||
+          e.example.toLowerCase().contains(normalized);
+    }).toList();
+  }
+
   /// Looks up a [LearningCategory] by its unique [id].
   static LearningCategory categoryById(String id) {
     return categories.firstWhere(

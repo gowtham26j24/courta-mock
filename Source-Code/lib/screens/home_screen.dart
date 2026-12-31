@@ -585,11 +585,7 @@ class _SearchResultsSection extends StatelessWidget {
           c.subtitle.toLowerCase().contains(query);
     }).toList();
 
-    final matchingEntries = CourtaData.entries.where((e) {
-      return e.title.toLowerCase().contains(query) ||
-          e.tag.toLowerCase().contains(query) ||
-          e.description.toLowerCase().contains(query);
-    }).toList();
+    final matchingEntries = CourtaData.searchEntries(query);
 
     final matchingShortcuts = CourtaData.shortcuts.where((s) {
       return s.title.toLowerCase().contains(query) ||

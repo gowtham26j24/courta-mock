@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 8 (Term Details)`
+> **Status:** `In Progress — Prompt 9 (Search Function)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 9 — Search Function
+- **Shared Keyword Search (`CourtaData.searchEntries`):** Matches court terms and guides by **name**, **tag**, **description**, or **example keywords** (case-insensitive).
+- **Live Results & No-Results State:** Both **Home** and **Court Terms** display real-time matching results with a clear button, result count, and a friendly no-results message with search suggestions when nothing matches.
+
 ### Prompt 8 — Term Details
 - **Full-Page Detail View (`TermDetailScreen`):** Dedicated screen for every legal term and guide entry featuring a **Definition**, **Simple Explanation**, and **Real-Life Educational Example**.
 - **Working Back & Save Buttons:** Both the app bar and bottom action bar include working **Back** and **Save Term / Saved** buttons with SnackBar confirmation.

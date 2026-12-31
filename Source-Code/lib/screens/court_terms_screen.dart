@@ -50,6 +50,7 @@ class _CourtTermsScreenState extends State<CourtTermsScreen> {
       final matchesQuery = normalized.isEmpty ||
           term.title.toLowerCase().contains(normalized) ||
           term.description.toLowerCase().contains(normalized) ||
+          term.example.toLowerCase().contains(normalized) ||
           term.tag.toLowerCase().contains(normalized);
       return matchesTag && matchesQuery;
     }).toList();
