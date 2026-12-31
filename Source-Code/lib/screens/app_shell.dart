@@ -1,0 +1,206 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../core/constants/app_constants.dart';
+import '../core/constants/app_spacing.dart';
+import '../models/nav_destination_item.dart';
+import '../providers/theme_controller.dart';
+import '../utils/responsive.dart';
+import 'activity_screen.dart';
+import 'explore_screen.dart';
+import 'home_screen.dart';
+import 'settings_screen.dart';
+
+/// Adaptive root shell providing bottom bar (mobile) or rail (tablet/desktop).
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.themeController});
+
+  final ThemeController themeController;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  int _selectedIndex = 0;
+
+  static const List<NavDestinationItem> _destinations = [
+    NavDestinationItem(
+      label: 'Home',
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home_rounded,
+      tooltip: 'Overview dashboard',
+    ),
+    NavDestinationItem(
+      label: 'Explore',
+      icon: Icons.grid_view_outlined,
+      selectedIcon: Icons.grid_view_rounded,
+      tooltip: 'Modules and workspace',
+    ),
+    NavDestinationItem(
+      label: 'Activity',
+      icon: Icons.history_outlined,
+      selectedIcon: Icons.history_rounded,
+      tooltip: 'Recent activity',
+    ),
+    NavDestinationItem(
+      label: 'Settings',
+      icon: Icons.tune_outlined,
+      selectedIcon: Icons.tune_rounded,
+      tooltip: 'Appearance and preferences',
+    ),
+  ];
+
+  void _selectTab(int index) {
+    if (_selectedIndex == index) return;
+    setState(() => _selectedIndex = index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sizeClass = Responsive.of(context);
+    final isCompact = sizeClass == ScreenSizeClass.compact;
+    final isExpanded = sizeClass == ScreenSizeClass.expanded;
+    final colors = Theme.of(context).colorScheme;
+
+    final pages = <Widget>[
+      HomeScreen(
+        onExploreTap: () => _selectTab(1),
+        onSettingsTap: () => _selectTab(3),
+        themeController: widget.themeController,
+      ),
+      const ExploreScreen(),
+      ActivityScreen(onExploreTap: () => _selectTab(1)),
+      SettingsScreen(themeController: widget.themeController),
+    ];
+
+    final content = IndexedStack(index: _selectedIndex, children: pages);
+
+    if (isCompact) {
+      return Scaffold(
+        body: content,
+        bottomNavigationBar: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: colors.outline)),
+          ),
+          child: NavigationBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: _selectTab,
+            destinations: _destinations
+                .map(
+                  (item) => NavigationDestination(
+                    icon: Icon(item.icon),
+                    selectedIcon: Icon(item.selectedIcon),
+                    label: item.label,
+                    tooltip: item.tooltip,
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      body: Row(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(right: BorderSide(color: colors.outline)),
+            ),
+            child: NavigationRail(
+              extended: isExpanded,
+              minWidth: 80,
+              minExtendedWidth: 232,
+              labelType: isExpanded
+                  ? NavigationRailLabelType.none
+                  : NavigationRailLabelType.all,
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: _selectTab,
+              leading: _BrandRailHeader(extended: isExpanded),
+              destinations: _destinations
+                  .map(
+                    (item) => NavigationRailDestination(
+                      icon: Icon(item.icon),
+                      selectedIcon: Icon(item.selectedIcon),
+                      label: Text(item.label),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          Expanded(child: content),
+        ],
+      ),
+    );
+  }
+}
+
+class _BrandRailHeader extends StatelessWidget {
+  const _BrandRailHeader({required this.extended});
+
+  final bool extended;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    final badge = Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        'C',
+        style: theme.textTheme.titleLarge?.copyWith(
+          color: colors.onPrimary,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+
+    if (!extended) {
+      return Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xl),
+        child: badge,
+      );
+    }
+
+    return Container(
+      width: 200,
+      padding: const EdgeInsets.only(
+        top: AppSpacing.lg,
+        bottom: AppSpacing.xxl,
+        left: AppSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          badge,
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  AppConstants.appName,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  'v${AppConstants.appVersion}',
+                  style: theme.textTheme.labelSmall,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
