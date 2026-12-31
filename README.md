@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 10 (Legal Rights)`
+> **Status:** `In Progress — Prompt 11 (Responsibilities)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 11 — Responsibilities
+- **Responsibilities Page (`ResponsibilitiesScreen`):** Explains citizen and courtroom duties (`Truthful Testimony`, `Respecting Court Orders`, `Keeping Written Records`) in clear, readable cards.
+- **Clickable & Connected:** Every topic opens `TermDetailScreen` with its full explanation, real-life example, and persistent bookmark button; includes a shortcut to **Case Scenarios**.
+- **Route Wiring:** Registered `/responsibilities` in `AppRoutes` and updated `openCategory` so tapping **Rights** or **Responsibilities** from **Home** or **Learn** opens their dedicated pages.
+
 ### Prompt 10 — Legal Rights
 - **Educational Rights Page (`LegalRightsScreen`):** Introduces core citizen legal protections in simple English (`Right to a Fair Hearing`, `Presumption of Innocence`, `Access to Legal Aid`).
 - **Working Topic Cards:** Every card opens `TermDetailScreen` with its full definition, simple explanation, real-life example, and persistent save button.
@@ -130,6 +135,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── category_detail_screen.dart # Filterable category entries
 │   │   │   ├── court_terms_screen.dart   # A–Z searchable court terminology page
 │   │   │   ├── legal_rights_screen.dart  # Citizen legal rights educational page
+│   │   │   ├── responsibilities_screen.dart # Citizen & courtroom duties page
 │   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios

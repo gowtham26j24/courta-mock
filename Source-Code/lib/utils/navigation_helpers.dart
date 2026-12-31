@@ -6,6 +6,14 @@ import '../routes/app_routes.dart';
 
 /// Opens the screen corresponding to a [LearningCategory].
 void openCategory(BuildContext context, LearningCategory category) {
+  if (category.id == CourtaData.rightsId) {
+    Navigator.of(context).pushNamed(AppRoutes.legalRights);
+    return;
+  }
+  if (category.id == CourtaData.responsibilitiesId) {
+    Navigator.of(context).pushNamed(AppRoutes.responsibilities);
+    return;
+  }
   Navigator.of(context).pushNamed(
     AppRoutes.categoryDetail,
     arguments: category,
