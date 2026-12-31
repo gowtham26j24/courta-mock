@@ -150,9 +150,13 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
+
+    final darkButton = find.text('Dark');
+    await tester.ensureVisible(darkButton);
+    await tester.pumpAndSettle();
     expect(find.text('Theme mode'), findsOneWidget);
 
-    await tester.tap(find.text('Dark'));
+    await tester.tap(darkButton);
     await tester.pumpAndSettle();
     expect(controller.themeMode, ThemeMode.dark);
   });
