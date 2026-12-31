@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `Completed — Prompt 24 (Testing & Bug Fixing)`
+> **Status:** `Completed — v1.0.0 (Prompt 25 — Final UI & Release)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 25 — Final UI & Release
+- **Consistent Material 3 Design:** Unified slate-indigo (`#1E3A5F`), teal-slate (`#2A7B7C`), and warm brass (`#C88A2E`) palette, shared spacing/radius tokens, and accessible light/dark contrast across all 15 screens.
+- **Smooth Navigation & Responsive Layouts:** Adaptive bottom `NavigationBar` (`< 600dp`), compact `NavigationRail` (`600–1023dp`), and extended `NavigationRail` (`>= 1024dp`) with fade/scale route transitions and `PopScope` tab handling.
+- **Release Readiness:** Documented all milestones (Prompts 1–25), build commands, and verification status below. Run `flutter build apk --release` in `Source-Code/` once the Flutter SDK is installed.
+
 ### Prompt 24 — Testing & Bug Fixing
 - **Static Audit & Fixes:** Removed unused `_QuizResultCard` dead code in `quiz_screen.dart` and unused local `colors` variable in `saved_screen.dart`; confirmed zero leftover template references.
 - **Expanded Tests (`Source-Code/test/widget_test.dart`):** Added unit tests for `CourtaData.searchEntries`, `SavedTermsController`, `ProgressController`, and `ProfileController` alongside widget tests for splash routing, onboarding navigation, all 5 bottom navigation tabs, and theme mode switching.
