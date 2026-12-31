@@ -7,7 +7,7 @@ class SavedTermsController extends ChangeNotifier {
   SavedTermsController({
     StorageService? storage,
     Iterable<String> initialIds = const [],
-  })  : _storage = storage,
+  })  : _storage = storage, // ignore: prefer_initializing_formals
         _savedIds = {...initialIds};
 
   final StorageService? _storage;

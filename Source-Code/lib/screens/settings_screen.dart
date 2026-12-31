@@ -179,8 +179,8 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: AppSpacing.md),
                   ListenableBuilder(
                     listenable: Listenable.merge([
-                      if (progressController != null) progressController!,
-                      if (savedTermsController != null) savedTermsController!,
+                      ?progressController,
+                      ?savedTermsController,
                     ]),
                     builder: (context, _) {
                       final completed = progressController?.completedCount ?? 0;

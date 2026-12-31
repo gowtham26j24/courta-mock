@@ -8,7 +8,7 @@ class ProfileController extends ChangeNotifier {
     StorageService? storage,
     String initialName = 'Courta Learner',
     String initialRole = 'Citizen & Legal Literacy Student',
-  })  : _storage = storage,
+  })  : _storage = storage, // ignore: prefer_initializing_formals
         _name = initialName,
         _role = initialRole;
 

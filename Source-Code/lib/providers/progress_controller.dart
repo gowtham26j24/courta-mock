@@ -8,7 +8,7 @@ class ProgressController extends ChangeNotifier {
     StorageService? storage,
     Iterable<String> initialCompleted = const [],
     List<String> initialQuizScores = const [],
-  })  : _storage = storage,
+  })  : _storage = storage, // ignore: prefer_initializing_formals
         _completedIds = {...initialCompleted},
         _quizScores = List<String>.from(initialQuizScores);
 

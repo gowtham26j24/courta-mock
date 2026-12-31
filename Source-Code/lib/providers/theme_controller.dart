@@ -9,7 +9,7 @@ class ThemeController extends ChangeNotifier {
     ThemeMode initialMode = ThemeMode.system,
     double initialTextScale = 1.0,
     bool initialNotificationsEnabled = true,
-  })  : _storage = storage,
+  })  : _storage = storage, // ignore: prefer_initializing_formals
         _themeMode = initialMode,
         _textScale = initialTextScale,
         _notificationsEnabled = initialNotificationsEnabled;

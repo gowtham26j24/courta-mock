@@ -44,6 +44,7 @@ jobs:
       - name: Build release APK
         working-directory: Source-Code
         run: |
+          mkdir -p ../apk
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk ../apk/Courta.apk
 
