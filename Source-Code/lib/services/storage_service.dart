@@ -66,4 +66,19 @@ class StorageService {
   /// Persists the learner's role or bio subtitle.
   Future<bool> setProfileRole(String role) =>
       _prefs.setString(AppConstants.profileRoleKey, role);
+
+  /// Reads the saved text size scale factor (defaults to 1.0).
+  double getTextScale() => _prefs.getDouble(AppConstants.textScaleKey) ?? 1.0;
+
+  /// Persists the selected text size scale factor.
+  Future<bool> setTextScale(double scale) =>
+      _prefs.setDouble(AppConstants.textScaleKey, scale);
+
+  /// Reads whether daily learning reminder notifications are enabled.
+  bool getNotificationsEnabled() =>
+      _prefs.getBool(AppConstants.notificationsEnabledKey) ?? true;
+
+  /// Persists the daily learning reminder preference.
+  Future<bool> setNotificationsEnabled(bool enabled) =>
+      _prefs.setBool(AppConstants.notificationsEnabledKey, enabled);
 }

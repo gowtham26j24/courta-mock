@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `Completed — Prompt 21 (Profile Screen)`
+> **Status:** `Completed — Prompt 22 (Settings Screen)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 22 — Settings Screen
+- **Appearance & Accessibility (`ThemeController` + `SettingsScreen`):** Functional **System / Light / Dark** theme mode switcher and **Small / Normal / Large** text size selector applied app-wide via `MediaQuery.textScaler`.
+- **Notification Preferences:** Persistent **Daily learning reminders** toggle saved via `SharedPreferences`.
+
 ### Prompt 21 — Profile Screen
 - **Editable Learner Profile (`ProfileController` + `SettingsScreen`):** Displays learner initials avatar, name, role/learning goal, and an **Edit profile** dialog whose changes save permanently via `SharedPreferences`.
 - **Learning Statistics & Completed Activities:** Shows live stat cards (**Completed**, **Best Quiz**, **Saved**) and a list of recently completed topics linking directly to `TermDetailScreen`.

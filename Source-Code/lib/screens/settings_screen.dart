@@ -305,65 +305,149 @@ class SettingsScreen extends StatelessWidget {
 
                 const SectionHeader(
                   title: 'Appearance',
-                  subtitle: 'Switch between system, light, and dark themes',
+                  subtitle: 'Dark mode, light mode, and readable text size',
                 ),
                 const SizedBox(height: AppSpacing.md),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(Icons.palette_outlined, color: colors.primary),
-                            const SizedBox(width: AppSpacing.sm),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Theme mode',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
-                                  Text(
-                                    'Current: ${themeController.modeLabel}',
-                                    style: theme.textTheme.bodySmall,
-                                  ),
-                                ],
+                ListenableBuilder(
+                  listenable: themeController,
+                  builder: (context, _) => Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.palette_outlined,
+                                color: colors.primary,
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        SizedBox(
-                          width: double.infinity,
-                          child: SegmentedButton<ThemeMode>(
-                            showSelectedIcon: false,
-                            segments: const [
-                              ButtonSegment(
-                                value: ThemeMode.system,
-                                icon: Icon(Icons.brightness_auto_outlined),
-                                label: Text('System'),
-                              ),
-                              ButtonSegment(
-                                value: ThemeMode.light,
-                                icon: Icon(Icons.light_mode_outlined),
-                                label: Text('Light'),
-                              ),
-                              ButtonSegment(
-                                value: ThemeMode.dark,
-                                icon: Icon(Icons.dark_mode_outlined),
-                                label: Text('Dark'),
+                              const SizedBox(width: AppSpacing.sm),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Theme mode',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      'Current: ${themeController.modeLabel}',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
-                            selected: {themeController.themeMode},
-                            onSelectionChanged: (selection) {
-                              themeController.setThemeMode(selection.first);
-                            },
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.md),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<ThemeMode>(
+                              showSelectedIcon: false,
+                              segments: const [
+                                ButtonSegment(
+                                  value: ThemeMode.system,
+                                  icon: Icon(Icons.brightness_auto_outlined),
+                                  label: Text('System'),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.light,
+                                  icon: Icon(Icons.light_mode_outlined),
+                                  label: Text('Light'),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.dark,
+                                  icon: Icon(Icons.dark_mode_outlined),
+                                  label: Text('Dark'),
+                                ),
+                              ],
+                              selected: {themeController.themeMode},
+                              onSelectionChanged: (selection) {
+                                themeController.setThemeMode(selection.first);
+                              },
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                          const Divider(),
+                          const SizedBox(height: AppSpacing.md),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.text_fields_rounded,
+                                color: colors.secondary,
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Text size',
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    Text(
+                                      'Current: ${themeController.textScaleLabel}',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          SizedBox(
+                            width: double.infinity,
+                            child: SegmentedButton<double>(
+                              showSelectedIcon: false,
+                              segments: const [
+                                ButtonSegment(
+                                  value: 0.9,
+                                  label: Text('Small'),
+                                ),
+                                ButtonSegment(
+                                  value: 1.0,
+                                  label: Text('Normal'),
+                                ),
+                                ButtonSegment(
+                                  value: 1.15,
+                                  label: Text('Large'),
+                                ),
+                              ],
+                              selected: {themeController.textScale},
+                              onSelectionChanged: (selection) {
+                                themeController.setTextScale(selection.first);
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xxl),
+                const SectionHeader(
+                  title: 'Notifications',
+                  subtitle: 'Manage daily learning reminder preferences',
+                ),
+                const SizedBox(height: AppSpacing.md),
+                ListenableBuilder(
+                  listenable: themeController,
+                  builder: (context, _) => Card(
+                    child: SwitchListTile(
+                      secondary: Icon(
+                        Icons.notifications_outlined,
+                        color: colors.primary,
+                      ),
+                      title: const Text('Daily learning reminders'),
+                      subtitle: Text(
+                        themeController.notificationsEnabled
+                            ? 'Enabled — daily court term reminders on'
+                            : 'Paused — reminders turned off',
+                      ),
+                      value: themeController.notificationsEnabled,
+                      onChanged: (value) =>
+                          themeController.setNotificationsEnabled(value),
                     ),
                   ),
                 ),

@@ -84,6 +84,14 @@ class _CourtaAppState extends State<CourtaApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _themeController.themeMode,
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(_themeController.textScale),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           initialRoute: widget.initialRoute,
           onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(
             settings,
