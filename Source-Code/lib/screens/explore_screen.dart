@@ -1,54 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_spacing.dart';
+import '../core/data/courta_data.dart';
+import '../theme/app_colors.dart';
+import '../utils/navigation_helpers.dart';
 import '../utils/responsive.dart';
 import '../widgets/responsive_center.dart';
 import '../widgets/section_header.dart';
 
-/// Placeholder workspace screen showcasing the modular structure.
+/// Library view showcasing all Courta categories and interactive activities.
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final modules = [
-      (
-        icon: Icons.architecture_outlined,
-        folder: 'lib/core/',
-        title: 'Core Constants',
-        summary: 'Shared app metadata, storage keys, spacing, and corner radius tokens.',
-      ),
-      (
-        icon: Icons.data_object_outlined,
-        folder: 'lib/models/',
-        title: 'Data Models',
-        summary: 'Typed domain objects ready to expand as features are introduced.',
-      ),
-      (
-        icon: Icons.sync_alt_outlined,
-        folder: 'lib/providers/',
-        title: 'State Controllers',
-        summary: 'Lightweight ChangeNotifier controllers managing reactive app state.',
-      ),
-      (
-        icon: Icons.storage_outlined,
-        folder: 'lib/services/',
-        title: 'Services',
-        summary: 'Local persistence and platform integrations isolated from UI code.',
-      ),
-      (
-        icon: Icons.palette_outlined,
-        folder: 'lib/theme/',
-        title: 'Design System',
-        summary: 'Light and dark Material 3 themes, brand colors, and typography.',
-      ),
-      (
-        icon: Icons.widgets_outlined,
-        folder: 'lib/widgets/',
-        title: 'Shared Widgets',
-        summary: 'Reusable responsive containers, cards, headers, and empty states.',
-      ),
-    ];
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Explore')),
@@ -59,8 +26,8 @@ class ExploreScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SectionHeader(
-                  title: 'Project modules',
-                  subtitle: 'Clean architecture layers prepared inside Source-Code/lib',
+                  title: 'All categories',
+                  subtitle: 'Browse every court literacy topic in Courta',
                 ),
                 const SizedBox(height: AppSpacing.md),
                 LayoutBuilder(
@@ -69,102 +36,126 @@ class ExploreScreen extends StatelessWidget {
                       constraints.maxWidth,
                       compact: 1,
                       medium: 2,
-                      expanded: 3,
+                      expanded: 2,
                     );
                     const gap = AppSpacing.md;
                     final itemWidth =
-                        (constraints.maxWidth - (gap * (columns - 1))) / columns;
+                        (constraints.maxWidth - (gap * (columns - 1))) /
+                            columns;
 
                     return Wrap(
                       spacing: gap,
                       runSpacing: gap,
-                      children: modules
-                          .map(
-                            (m) => SizedBox(
-                              width: itemWidth,
-                              child: _ModuleCard(
-                                icon: m.icon,
-                                folder: m.folder,
-                                title: m.title,
-                                summary: m.summary,
+                      children: CourtaData.categories.map((category) {
+                        final accent = AppColors.resolveAccent(
+                          category.accentColor,
+                          theme.brightness,
+                        );
+                        final count = CourtaData.entriesForCategory(
+                          category.id,
+                        ).length;
+
+                        return SizedBox(
+                          width: itemWidth,
+                          child: Card(
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: () => openCategory(context, category),
+                              child: Padding(
+                                padding: const EdgeInsets.all(AppSpacing.lg),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Container(
+                                          width: 44,
+                                          height: 44,
+                                          decoration: BoxDecoration(
+                                            color: accent.withValues(
+                                              alpha: 0.14,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              AppRadius.md,
+                                            ),
+                                          ),
+                                          child: Icon(
+                                            category.icon,
+                                            color: accent,
+                                            size: 22,
+                                          ),
+                                        ),
+                                        const Spacer(),
+                                        Text(
+                                          '$count topics',
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(color: accent),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: AppSpacing.md),
+                                    Text(
+                                      category.title,
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                    const SizedBox(height: AppSpacing.xxs),
+                                    Text(
+                                      category.summary,
+                                      style: theme.textTheme.bodyMedium,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          )
-                          .toList(),
+                          ),
+                        );
+                      }).toList(),
                     );
                   },
                 ),
+                const SizedBox(height: AppSpacing.xxl),
+                const SectionHeader(
+                  title: 'Interactive activities',
+                  subtitle: 'Apply your knowledge through practice',
+                ),
+                const SizedBox(height: AppSpacing.md),
+                ...CourtaData.shortcuts
+                    .where((s) => s.target.index >= 2)
+                    .map((shortcut) {
+                  final accent = AppColors.resolveAccent(
+                    shortcut.accentColor,
+                    theme.brightness,
+                  );
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: ListTile(
+                        leading: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                          ),
+                          child: Icon(shortcut.icon, color: accent, size: 20),
+                        ),
+                        title: Text(shortcut.title),
+                        subtitle: Text(shortcut.subtitle),
+                        trailing: Icon(
+                          Icons.chevron_right_rounded,
+                          color: colors.onSurfaceVariant,
+                        ),
+                        onTap: () => openShortcut(context, shortcut),
+                      ),
+                    ),
+                  );
+                }),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({
-    required this.icon,
-    required this.folder,
-    required this.title,
-    required this.summary,
-  });
-
-  final IconData icon;
-  final String folder;
-  final String title;
-  final String summary;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: colors.secondary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                  ),
-                  child: Icon(icon, color: colors.secondary, size: 20),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xxs + 1,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.outlineVariant,
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
-                    ),
-                    child: Text(
-                      folder,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        fontFamily: 'monospace',
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: AppSpacing.xs),
-            Text(summary, style: theme.textTheme.bodyMedium),
-          ],
         ),
       ),
     );

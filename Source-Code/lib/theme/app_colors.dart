@@ -28,6 +28,22 @@ abstract final class AppColors {
 
   // Semantic accents
   static const Color success = Color(0xFF1F7A54);
+  static const Color successDark = Color(0xFF6DD4A6);
   static const Color warning = Color(0xFFB7791F);
   static const Color error = Color(0xFFC53030);
+
+  /// Maps a light-mode brand accent token to a readable dark-mode counterpart.
+  static Color resolveAccent(Color lightAccent, Brightness brightness) {
+    if (brightness == Brightness.light) return lightAccent;
+    if (lightAccent == primary) return primaryDark;
+    if (lightAccent == secondary) return secondaryDark;
+    if (lightAccent == accent) return accentDark;
+    if (lightAccent == success) return successDark;
+    return lightAccent;
+  }
+
+  /// Readable foreground color placed on top of a resolved accent surface.
+  static Color onAccent(Brightness brightness) {
+    return brightness == Brightness.dark ? darkBackground : Colors.white;
+  }
 }

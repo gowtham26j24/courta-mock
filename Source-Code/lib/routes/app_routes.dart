@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/data/courta_data.dart';
+import '../models/learning_item.dart';
 import '../providers/theme_controller.dart';
 import '../screens/app_shell.dart';
+import '../screens/category_detail_screen.dart';
 import '../screens/onboarding_screen.dart';
+import '../screens/quiz_screen.dart';
+import '../screens/scenarios_screen.dart';
 import '../screens/splash_screen.dart';
 
 /// Centralized route names and transitions for top-level navigation.
@@ -10,6 +15,9 @@ abstract final class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
   static const String home = '/home';
+  static const String categoryDetail = '/category';
+  static const String quiz = '/quiz';
+  static const String scenarios = '/scenarios';
 
   static Route<dynamic> onGenerateRoute(
     RouteSettings settings, {
@@ -27,6 +35,24 @@ abstract final class AppRoutes {
         return _buildFadeScaleRoute(
           settings,
           OnboardingScreen(onComplete: onOnboardingComplete),
+        );
+      case categoryDetail:
+        final category = settings.arguments is LearningCategory
+            ? settings.arguments! as LearningCategory
+            : CourtaData.categories.first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => CategoryDetailScreen(category: category),
+        );
+      case quiz:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const QuizScreen(),
+        );
+      case scenarios:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const ScenariosScreen(),
         );
       case splash:
       default:

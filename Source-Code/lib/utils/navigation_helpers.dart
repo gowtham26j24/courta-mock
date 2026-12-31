@@ -1,0 +1,33 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../core/data/courta_data.dart';
+import '../models/learning_item.dart';
+import '../routes/app_routes.dart';
+
+/// Opens the screen corresponding to a [LearningCategory].
+void openCategory(BuildContext context, LearningCategory category) {
+  Navigator.of(context).pushNamed(
+    AppRoutes.categoryDetail,
+    arguments: category,
+  );
+}
+
+/// Opens the screen corresponding to a [LearningShortcut].
+void openShortcut(BuildContext context, LearningShortcut shortcut) {
+  switch (shortcut.target) {
+    case ShortcutTarget.glossary:
+      openCategory(
+        context,
+        CourtaData.categoryById(CourtaData.courtTermsId),
+      );
+    case ShortcutTarget.awareness:
+      openCategory(
+        context,
+        CourtaData.categoryById(CourtaData.legalAwarenessId),
+      );
+    case ShortcutTarget.quiz:
+      Navigator.of(context).pushNamed(AppRoutes.quiz);
+    case ShortcutTarget.scenarios:
+      Navigator.of(context).pushNamed(AppRoutes.scenarios);
+  }
+}
