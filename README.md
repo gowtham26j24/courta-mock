@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 13 (Court Procedure)`
+> **Status:** `In Progress — Prompt 14 (Real-Life Examples)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 14 — Real-Life Examples
+- **Everyday Case Examples (`RealLifeExamplesScreen`):** 5 relatable real-life educational examples mapped directly to each stage of court procedure (**Unreturned Rental Deposit**, **Receiving a Summons Notice**, **Faulty Appliance Claim**, **Road Accident Compensation**, and **Challenging a Legal Error**).
+- **Step-by-Step Navigation:** Includes tappable example chips, **Previous** / **Next example** buttons, and a direct link back to the **Court Procedure** guide.
+- **Route & Tab Wiring:** Registered `/real-life-examples` in `AppRoutes` and added a quick link on the **Practice** tab.
+
 ### Prompt 13 — Court Procedure
 - **Step-by-Step Guide (`CourtProcedureScreen`):** Beginner-friendly walkthrough of 5 courtroom stages: **1. Filing & Official Notice**, **2. Written Response**, **3. Evidence & Hearings**, **4. Arguments & Judgment**, and **5. Appeal & Review**.
 - **Interactive Navigation:** Includes a progress bar, tappable stage pills, and working **Previous** / **Next step** / **Finish guide** buttons.
@@ -146,6 +151,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── court_terms_screen.dart   # A–Z searchable court terminology page
 │   │   │   ├── court_structure_screen.dart # Visual Indian court hierarchy page
 │   │   │   ├── court_procedure_screen.dart # Step-by-step court procedure guide
+│   │   │   ├── real_life_examples_screen.dart # Everyday procedure examples
 │   │   │   ├── legal_rights_screen.dart  # Citizen legal rights educational page
 │   │   │   ├── responsibilities_screen.dart # Citizen & courtroom duties page
 │   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save

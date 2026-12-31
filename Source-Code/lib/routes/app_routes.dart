@@ -12,6 +12,7 @@ import '../screens/court_terms_screen.dart';
 import '../screens/legal_rights_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
+import '../screens/real_life_examples_screen.dart';
 import '../screens/responsibilities_screen.dart';
 import '../screens/scenarios_screen.dart';
 import '../screens/splash_screen.dart';
@@ -30,6 +31,7 @@ abstract final class AppRoutes {
   static const String responsibilities = '/responsibilities';
   static const String termDetail = '/term-detail';
   static const String quiz = '/quiz';
+  static const String realLifeExamples = '/real-life-examples';
   static const String scenarios = '/scenarios';
 
   static Route<dynamic> onGenerateRoute(
@@ -101,6 +103,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const QuizScreen(),
+        );
+      case realLifeExamples:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const RealLifeExamplesScreen(),
         );
       case scenarios:
         return MaterialPageRoute<void>(

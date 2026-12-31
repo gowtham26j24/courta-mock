@@ -155,6 +155,13 @@ class PracticeScreen extends StatelessWidget {
                           icon: const Icon(Icons.play_arrow_rounded),
                           label: const Text('Start Daily Quiz'),
                         ),
+                        const SizedBox(height: AppSpacing.sm),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.of(context)
+                              .pushNamed(AppRoutes.realLifeExamples),
+                          icon: const Icon(Icons.lightbulb_outline_rounded),
+                          label: const Text('Real-Life Examples'),
+                        ),
                       ],
                     ),
                   ),
