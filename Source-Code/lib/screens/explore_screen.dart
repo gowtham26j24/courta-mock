@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
+import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../utils/navigation_helpers.dart';
 import '../utils/responsive.dart';
@@ -114,6 +115,40 @@ class ExploreScreen extends StatelessWidget {
                       }).toList(),
                     );
                   },
+                ),
+                const SizedBox(height: AppSpacing.xxl),
+                const SectionHeader(
+                  title: 'Visual guides',
+                  subtitle: 'Explore the hierarchy of courts in India',
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: colors.primary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
+                      ),
+                      child: Icon(
+                        Icons.account_balance_rounded,
+                        color: colors.primary,
+                        size: 20,
+                      ),
+                    ),
+                    title: const Text('Indian Court Structure'),
+                    subtitle: const Text(
+                      'Supreme Court, High Courts, District & Subordinate Courts',
+                    ),
+                    trailing: Icon(
+                      Icons.chevron_right_rounded,
+                      color: colors.onSurfaceVariant,
+                    ),
+                    onTap: () => Navigator.of(context)
+                        .pushNamed(AppRoutes.courtStructure),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xxl),
                 const SectionHeader(

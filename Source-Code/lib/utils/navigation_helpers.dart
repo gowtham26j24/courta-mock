@@ -14,6 +14,10 @@ void openCategory(BuildContext context, LearningCategory category) {
     Navigator.of(context).pushNamed(AppRoutes.responsibilities);
     return;
   }
+  if (category.id == CourtaData.courtProcedureId) {
+    Navigator.of(context).pushNamed(AppRoutes.courtProcedure);
+    return;
+  }
   Navigator.of(context).pushNamed(
     AppRoutes.categoryDetail,
     arguments: category,

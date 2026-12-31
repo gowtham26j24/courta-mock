@@ -6,6 +6,8 @@ import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
 import '../screens/app_shell.dart';
 import '../screens/category_detail_screen.dart';
+import '../screens/court_procedure_screen.dart';
+import '../screens/court_structure_screen.dart';
 import '../screens/court_terms_screen.dart';
 import '../screens/legal_rights_screen.dart';
 import '../screens/onboarding_screen.dart';
@@ -22,6 +24,8 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String categoryDetail = '/category';
   static const String courtTerms = '/court-terms';
+  static const String courtStructure = '/court-structure';
+  static const String courtProcedure = '/court-procedure';
   static const String legalRights = '/legal-rights';
   static const String responsibilities = '/responsibilities';
   static const String termDetail = '/term-detail';
@@ -61,6 +65,16 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const CourtTermsScreen(),
+        );
+      case courtStructure:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const CourtStructureScreen(),
+        );
+      case courtProcedure:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const CourtProcedureScreen(),
         );
       case legalRights:
         return MaterialPageRoute<void>(
