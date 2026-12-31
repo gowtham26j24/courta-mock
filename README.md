@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 14 (Real-Life Examples)`
+> **Status:** `In Progress — Prompt 15 (Practice Quiz)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 15 — Practice Quiz
+- **Interactive Multiple-Choice Quiz (`QuizScreen`):** Covers court terminology, legal rights, and courtroom responsibilities with live progress bar and score counter.
+- **Working Selection, Submission & Scoring:** Users select an option (highlighted before submission), tap **Submit Answer** to lock in their choice and reveal the explanation, and receive their final calculated score with **Try again** / **Back to Home** options.
+
 ### Prompt 14 — Real-Life Examples
 - **Everyday Case Examples (`RealLifeExamplesScreen`):** 5 relatable real-life educational examples mapped directly to each stage of court procedure (**Unreturned Rental Deposit**, **Receiving a Summons Notice**, **Faulty Appliance Claim**, **Road Accident Compensation**, and **Challenging a Legal Error**).
 - **Step-by-Step Navigation:** Includes tappable example chips, **Previous** / **Next example** buttons, and a direct link back to the **Court Procedure** guide.

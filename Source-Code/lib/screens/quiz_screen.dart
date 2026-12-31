@@ -16,15 +16,21 @@ class QuizScreen extends StatefulWidget {
 class _QuizScreenState extends State<QuizScreen> {
   int _questionIndex = 0;
   int? _selectedOption;
+  bool _isSubmitted = false;
   int _score = 0;
   bool _finished = false;
 
   void _selectOption(int index) {
-    if (_selectedOption != null) return;
+    if (_isSubmitted) return;
+    setState(() => _selectedOption = index);
+  }
+
+  void _submitAnswer() {
+    if (_selectedOption == null || _isSubmitted) return;
     final question = CourtaData.quizQuestions[_questionIndex];
     setState(() {
-      _selectedOption = index;
-      if (index == question.correctIndex) {
+      _isSubmitted = true;
+      if (_selectedOption == question.correctIndex) {
         _score++;
       }
     });
@@ -38,6 +44,7 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() {
       _questionIndex++;
       _selectedOption = null;
+      _isSubmitted = false;
     });
   }
 
@@ -45,6 +52,7 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() {
       _questionIndex = 0;
       _selectedOption = null;
+      _isSubmitted = false;
       _score = 0;
       _finished = false;
     });
@@ -83,8 +91,7 @@ class _QuizScreenState extends State<QuizScreen> {
     int total,
   ) {
     final question = CourtaData.quizQuestions[_questionIndex];
-    final isAnswered = _selectedOption != null;
-    final progress = (_questionIndex + (isAnswered ? 1 : 0)) / total;
+    final progress = (_questionIndex + (_isSubmitted ? 1 : 0)) / total;
     final successColor = AppColors.resolveAccent(
       AppColors.success,
       theme.brightness,
@@ -140,7 +147,7 @@ class _QuizScreenState extends State<QuizScreen> {
           IconData? trailingIcon;
           Color? trailingColor;
 
-          if (isAnswered) {
+          if (_isSubmitted) {
             if (isCorrect) {
               borderColor = successColor;
               bgColor = successColor.withValues(alpha: 0.1);
@@ -152,6 +159,11 @@ class _QuizScreenState extends State<QuizScreen> {
               trailingIcon = Icons.cancel_rounded;
               trailingColor = colors.error;
             }
+          } else if (isSelected) {
+            borderColor = colors.primary;
+            bgColor = colors.primary.withValues(alpha: 0.08);
+            trailingIcon = Icons.radio_button_checked_rounded;
+            trailingColor = colors.primary;
           }
 
           return Padding(
@@ -162,7 +174,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 borderRadius: BorderRadius.circular(AppRadius.md),
                 side: BorderSide(
                   color: borderColor,
-                  width: (isAnswered && (isCorrect || isSelected)) ? 1.6 : 1.0,
+                  width: (isSelected || (_isSubmitted && isCorrect)) ? 1.6 : 1.0,
                 ),
               ),
               clipBehavior: Clip.antiAlias,
@@ -187,7 +199,16 @@ class _QuizScreenState extends State<QuizScreen> {
             ),
           );
         }),
-        if (isAnswered) ...[
+        if (!_isSubmitted) ...[
+          const SizedBox(height: AppSpacing.md),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: _selectedOption != null ? _submitAnswer : null,
+              child: const Text('Submit Answer'),
+            ),
+          ),
+        ] else ...[
           const SizedBox(height: AppSpacing.sm),
           Card(
             child: Padding(
