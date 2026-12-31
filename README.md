@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `Completed — Prompt 22 (Settings Screen)`
+> **Status:** `Completed — Prompt 23 (Database Integration)`
 
 ---
 
@@ -37,6 +37,19 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 23 — Database Integration (Local + Firebase Ready)
+- **Local Database Layer (`LocalDatabaseService`):** Provides structured, JSON-backed table CRUD methods over `SharedPreferences` (`quiz_history`, `term_notes`, and offline-seeded `entries`) plus JSON backup export and reset support.
+- **Firebase Sync Contract (`FirebaseSyncService`):** Defines cloud sync operations for learner profiles (`users/{uid}`), bookmarks (`users/{uid}/data/bookmarks`), and learning progress (`users/{uid}/data/progress`) with an offline-safe `NoOpFirebaseSyncService` default so the app compiles and runs without credentials.
+- **Firestore Security Rules (`Source-Code/firestore.rules`):** Restricts all reads/writes to the authenticated owner (`request.auth.uid == userId`) and denies everything else by default.
+- **To Connect a Live Firebase Project:**
+  ```bash
+  cd Source-Code
+  flutter pub add firebase_core firebase_auth cloud_firestore
+  dart pub global activate flutterfire_cli
+  flutterfire configure
+  ```
+  Then deploy `Source-Code/firestore.rules` to your Firebase project and inject a Firestore-backed implementation of `FirebaseSyncService`.
+
 ### Prompt 22 — Settings Screen
 - **Appearance & Accessibility (`ThemeController` + `SettingsScreen`):** Functional **System / Light / Dark** theme mode switcher and **Small / Normal / Large** text size selector applied app-wide via `MediaQuery.textScaler`.
 - **Notification Preferences:** Persistent **Daily learning reminders** toggle saved via `SharedPreferences`.
@@ -199,6 +212,8 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed
 │   │   │   └── settings_screen.dart      # Profile tab: theme & app info
 │   │   ├── services/
+│   │   │   ├── firebase_sync_service.dart # Cloud Firestore sync contract & stub
+│   │   │   ├── local_database_service.dart # Structured JSON-backed local DB layer
 │   │   │   └── storage_service.dart      # SharedPreferences persistence wrapper
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart           # Brand & neutral palette tokens
