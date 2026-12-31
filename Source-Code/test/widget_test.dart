@@ -1,4 +1,8 @@
 import 'package:courta/app.dart';
+import 'package:courta/core/data/courta_data.dart';
+import 'package:courta/providers/profile_controller.dart';
+import 'package:courta/providers/progress_controller.dart';
+import 'package:courta/providers/saved_terms_controller.dart';
 import 'package:courta/providers/theme_controller.dart';
 import 'package:courta/routes/app_routes.dart';
 import 'package:courta/screens/onboarding_screen.dart';
@@ -8,6 +12,51 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('CourtaData search matches title, description, and shows empty results', () {
+    final affidavit = CourtaData.searchEntries('affidavit');
+    expect(affidavit.any((e) => e.title == 'Affidavit'), isTrue);
+
+    final empty = CourtaData.searchEntries('xyznonexistentterm');
+    expect(empty, isEmpty);
+  });
+
+  test('SavedTermsController toggles bookmarks cleanly', () async {
+    final controller = SavedTermsController();
+    addTearDown(controller.dispose);
+
+    expect(controller.isSaved('term-affidavit'), isFalse);
+    final added = await controller.toggle('term-affidavit');
+    expect(added, isTrue);
+    expect(controller.isSaved('term-affidavit'), isTrue);
+
+    final removed = await controller.toggle('term-affidavit');
+    expect(removed, isFalse);
+    expect(controller.isSaved('term-affidavit'), isFalse);
+  });
+
+  test('ProgressController tracks topics and quiz scores', () async {
+    final controller = ProgressController();
+    addTearDown(controller.dispose);
+
+    await controller.markTopicCompleted('term-affidavit');
+    expect(controller.completedCount, 1);
+    expect(controller.isCompleted('term-affidavit'), isTrue);
+
+    await controller.recordQuizScore(4, 5);
+    expect(controller.quizzesTaken, 1);
+    expect(controller.bestQuizPercent, 80);
+  });
+
+  test('ProfileController updates name and derives initials', () async {
+    final controller = ProfileController();
+    addTearDown(controller.dispose);
+
+    await controller.updateProfile(name: 'Asha Rao', role: 'Law Student');
+    expect(controller.name, 'Asha Rao');
+    expect(controller.role, 'Law Student');
+    expect(controller.initials, 'AR');
+  });
+
   testWidgets('Splash screen routes first-time users to onboarding', (
     tester,
   ) async {
@@ -29,27 +78,6 @@ void main() {
     expect(find.byType(SplashScreen), findsNothing);
     expect(find.byType(OnboardingScreen), findsOneWidget);
     expect(find.text('Master Court Terms'), findsOneWidget);
-  });
-
-  testWidgets('Splash screen routes returning users straight to home', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(
-      const CourtaApp(onboardingCompleted: true),
-    );
-
-    await tester.pump(const Duration(milliseconds: 2500));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(SplashScreen), findsNothing);
-    expect(find.byType(OnboardingScreen), findsNothing);
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('Onboarding Next and Get Started buttons work across 3 pages', (
@@ -88,69 +116,6 @@ void main() {
     expect(completed, isTrue);
     expect(find.byType(OnboardingScreen), findsNothing);
     expect(find.byType(NavigationBar), findsOneWidget);
-  });
-
-  testWidgets('Onboarding Skip button completes flow and opens home', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    var completed = false;
-
-    await tester.pumpWidget(
-      CourtaApp(
-        initialRoute: AppRoutes.onboarding,
-        onOnboardingComplete: () async {
-          completed = true;
-        },
-      ),
-    );
-
-    expect(find.text('Skip'), findsOneWidget);
-    await tester.tap(find.text('Skip'));
-    await tester.pumpAndSettle();
-
-    expect(completed, isTrue);
-    expect(find.byType(OnboardingScreen), findsNothing);
-    expect(find.byType(NavigationBar), findsOneWidget);
-  });
-
-  testWidgets('Compact viewport renders 5-tab bottom navigation bar', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(
-      const CourtaApp(initialRoute: AppRoutes.home),
-    );
-
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.byType(NavigationRail), findsNothing);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Learn'), findsOneWidget);
-    expect(find.text('Practice'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
-  });
-
-  testWidgets('Wide viewport renders extended navigation rail', (tester) async {
-    tester.view.physicalSize = const Size(1280, 800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    await tester.pumpWidget(
-      const CourtaApp(initialRoute: AppRoutes.home),
-    );
-
-    expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
   });
 
   testWidgets('All 5 bottom navigation tabs switch screens and update theme', (

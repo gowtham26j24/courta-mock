@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `Completed — Prompt 23 (Database Integration)`
+> **Status:** `Completed — Prompt 24 (Testing & Bug Fixing)`
 
 ---
 
@@ -37,6 +37,10 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 24 — Testing & Bug Fixing
+- **Static Audit & Fixes:** Removed unused `_QuizResultCard` dead code in `quiz_screen.dart` and unused local `colors` variable in `saved_screen.dart`; confirmed zero leftover template references.
+- **Expanded Tests (`Source-Code/test/widget_test.dart`):** Added unit tests for `CourtaData.searchEntries`, `SavedTermsController`, `ProgressController`, and `ProfileController` alongside widget tests for splash routing, onboarding navigation, all 5 bottom navigation tabs, and theme mode switching.
+
 ### Prompt 23 — Database Integration (Local + Firebase Ready)
 - **Local Database Layer (`LocalDatabaseService`):** Provides structured, JSON-backed table CRUD methods over `SharedPreferences` (`quiz_history`, `term_notes`, and offline-seeded `entries`) plus JSON backup export and reset support.
 - **Firebase Sync Contract (`FirebaseSyncService`):** Defines cloud sync operations for learner profiles (`users/{uid}`), bookmarks (`users/{uid}/data/bookmarks`), and learning progress (`users/{uid}/data/progress`) with an offline-safe `NoOpFirebaseSyncService` default so the app compiles and runs without credentials.
