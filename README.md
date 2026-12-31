@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 1 (Project Setup)`
+> **Status:** `In Progress — Prompt 2 (Splash Screen)`
 
 ---
 
@@ -15,13 +15,20 @@ This initial setup milestone establishes the application foundation: brand-ready
 
 ---
 
-## What's Included (Prompt 1 — Project Setup)
+## What's Included
 
+### Prompt 1 — Project Setup
 - **Clean Folder Architecture:** Modular layers under `Source-Code/lib/` (`core/`, `models/`, `providers/`, `routes/`, `screens/`, `services/`, `theme/`, `utils/`, `widgets/`).
 - **Professional Material 3 Theme:** Curated slate-indigo (`#1E3A5F`), teal-slate (`#2A7B7C`), and warm brass (`#C88A2E`) palette with dedicated light and dark themes, typography scale, spacing tokens, and consistent component styling.
 - **Responsive Design:** Viewport-aware breakpoints (`< 600dp` compact, `600–1023dp` medium, `>= 1024dp` expanded) switching cleanly between a bottom `NavigationBar` and a compact/extended `NavigationRail`, paired with fluid multi-column layouts and max-width content constraints.
 - **Theme Persistence:** Lightweight `ThemeController` (`ChangeNotifier`) backed by `SharedPreferences` via `StorageService` to remember system, light, or dark appearance preferences.
-- **Widget Tests:** Starter test coverage in `Source-Code/test/widget_test.dart` for compact navigation, wide navigation rail switching, and theme mode updates.
+
+### Prompt 2 — Splash Screen & Navigation Flow
+- **Custom Brand Logo (`CourtaLogo`):** Crisp, vector-painted geometric Courta emblem with inverted and shadow variants, reused consistently across the splash screen, compact app bar, and expanded navigation rail.
+- **Animated Splash Screen (`SplashScreen`):** Full-screen gradient backdrop with subtle ambient rings, staggered logo scale/fade + pulsing halo, slide-in app name and tagline, pulsing 3-dot indicator, animated progress bar, and live loading status text.
+- **Clean Route Navigation:** Launches at `AppRoutes.splash` (`/`), replaces the route with `AppRoutes.home` (`/home`) via `pushReplacementNamed` using a smooth fade/scale `PageRouteBuilder` transition so back navigation never returns to the splash screen.
+- **Tab Back-Button Handling:** `PopScope` inside `AppShell` returns users from secondary tabs to `Home` before exiting the app.
+- **Widget Tests:** Updated coverage in `Source-Code/test/widget_test.dart` for splash display, automatic transition to home, compact bottom bar, wide navigation rail switching, and theme mode updates.
 
 ---
 
@@ -59,6 +66,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   ├── routes/
 │   │   │   └── app_routes.dart           # Centralized route configuration
 │   │   ├── screens/
+│   │   │   ├── splash_screen.dart        # Animated launch screen & loader
 │   │   │   ├── app_shell.dart            # Adaptive NavigationBar / NavigationRail shell
 │   │   │   ├── home_screen.dart          # Overview dashboard
 │   │   │   ├── explore_screen.dart       # Modular workspace overview
@@ -73,12 +81,13 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   ├── utils/
 │   │   │   └── responsive.dart           # ScreenSizeClass & ResponsiveLayout helpers
 │   │   └── widgets/
+│   │       ├── courta_logo.dart          # Custom geometric Courta emblem & lockup
 │   │       ├── empty_state_view.dart     # Reusable empty-state placeholder
 │   │       ├── responsive_center.dart    # Max-width centered layout wrapper
 │   │       ├── section_header.dart       # Section heading with optional action
 │   │       └── stat_card.dart            # Summary metric card
 │   ├── test/
-│   │   └── widget_test.dart              # Responsive shell & theme widget tests
+│   │   └── widget_test.dart              # Splash, navigation & theme widget tests
 │   └── pubspec.yaml                      # Package metadata & dependencies
 ├── apk/                                  # Compiled release APK/AAB output
 ├── assets/

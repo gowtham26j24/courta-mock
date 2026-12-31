@@ -7,9 +7,14 @@ import 'theme/app_theme.dart';
 
 /// Root application widget configuring theming, routes, and adaptive state.
 class CourtaApp extends StatefulWidget {
-  const CourtaApp({super.key, this.themeController});
+  const CourtaApp({
+    super.key,
+    this.themeController,
+    this.initialRoute = AppRoutes.splash,
+  });
 
   final ThemeController? themeController;
+  final String initialRoute;
 
   @override
   State<CourtaApp> createState() => _CourtaAppState();
@@ -45,7 +50,7 @@ class _CourtaAppState extends State<CourtaApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _themeController.themeMode,
-          initialRoute: AppRoutes.home,
+          initialRoute: widget.initialRoute,
           onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(
             settings,
             themeController: _themeController,

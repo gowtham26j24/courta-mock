@@ -5,6 +5,7 @@ import '../core/constants/app_spacing.dart';
 import '../providers/theme_controller.dart';
 import '../theme/app_colors.dart';
 import '../utils/responsive.dart';
+import '../widgets/courta_logo.dart';
 import '../widgets/responsive_center.dart';
 import '../widgets/section_header.dart';
 import '../widgets/stat_card.dart';
@@ -92,28 +93,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: sizeClass == ScreenSizeClass.compact
-            ? Row(
-                children: [
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: colors.primary,
-                      borderRadius: BorderRadius.circular(AppRadius.sm),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'C',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: colors.onPrimary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  const Text(AppConstants.appName),
-                ],
-              )
+            ? const CourtaBrandLockup(label: AppConstants.appName)
             : const Text('Overview'),
         actions: [
           IconButton(

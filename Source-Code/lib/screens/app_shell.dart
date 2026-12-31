@@ -5,6 +5,7 @@ import '../core/constants/app_spacing.dart';
 import '../models/nav_destination_item.dart';
 import '../providers/theme_controller.dart';
 import '../utils/responsive.dart';
+import '../widgets/courta_logo.dart';
 import 'activity_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
@@ -75,62 +76,70 @@ class _AppShellState extends State<AppShell> {
 
     final content = IndexedStack(index: _selectedIndex, children: pages);
 
-    if (isCompact) {
-      return Scaffold(
-        body: content,
-        bottomNavigationBar: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: colors.outline)),
-          ),
-          child: NavigationBar(
-            selectedIndex: _selectedIndex,
-            onDestinationSelected: _selectTab,
-            destinations: _destinations
-                .map(
-                  (item) => NavigationDestination(
-                    icon: Icon(item.icon),
-                    selectedIcon: Icon(item.selectedIcon),
-                    label: item.label,
-                    tooltip: item.tooltip,
+    final shell = isCompact
+        ? Scaffold(
+            body: content,
+            bottomNavigationBar: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: colors.outline)),
+              ),
+              child: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: _selectTab,
+                destinations: _destinations
+                    .map(
+                      (item) => NavigationDestination(
+                        icon: Icon(item.icon),
+                        selectedIcon: Icon(item.selectedIcon),
+                        label: item.label,
+                        tooltip: item.tooltip,
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          )
+        : Scaffold(
+            body: Row(
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border(right: BorderSide(color: colors.outline)),
                   ),
-                )
-                .toList(),
-          ),
-        ),
-      );
-    }
+                  child: NavigationRail(
+                    extended: isExpanded,
+                    minWidth: 80,
+                    minExtendedWidth: 232,
+                    labelType: isExpanded
+                        ? NavigationRailLabelType.none
+                        : NavigationRailLabelType.all,
+                    selectedIndex: _selectedIndex,
+                    onDestinationSelected: _selectTab,
+                    leading: _BrandRailHeader(extended: isExpanded),
+                    destinations: _destinations
+                        .map(
+                          (item) => NavigationRailDestination(
+                            icon: Icon(item.icon),
+                            selectedIcon: Icon(item.selectedIcon),
+                            label: Text(item.label),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+                Expanded(child: content),
+              ],
+            ),
+          );
 
-    return Scaffold(
-      body: Row(
-        children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border(right: BorderSide(color: colors.outline)),
-            ),
-            child: NavigationRail(
-              extended: isExpanded,
-              minWidth: 80,
-              minExtendedWidth: 232,
-              labelType: isExpanded
-                  ? NavigationRailLabelType.none
-                  : NavigationRailLabelType.all,
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: _selectTab,
-              leading: _BrandRailHeader(extended: isExpanded),
-              destinations: _destinations
-                  .map(
-                    (item) => NavigationRailDestination(
-                      icon: Icon(item.icon),
-                      selectedIcon: Icon(item.selectedIcon),
-                      label: Text(item.label),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-          Expanded(child: content),
-        ],
-      ),
+    return PopScope(
+      canPop: _selectedIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _selectedIndex != 0) {
+          _selectTab(0);
+        }
+      },
+      child: shell,
     );
   }
 }
@@ -143,24 +152,7 @@ class _BrandRailHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    final badge = Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(
-        color: colors.primary,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-      ),
-      alignment: Alignment.center,
-      child: Text(
-        'C',
-        style: theme.textTheme.titleLarge?.copyWith(
-          color: colors.onPrimary,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
+    const badge = CourtaLogo(size: 40);
 
     if (!extended) {
       return Padding(
