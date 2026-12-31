@@ -10,6 +10,8 @@ abstract final class AppConstants {
   static const String savedTermIdsKey = 'courta_saved_term_ids';
   static const String completedTopicIdsKey = 'courta_completed_topic_ids';
   static const String quizScoresKey = 'courta_quiz_scores';
+  static const String profileNameKey = 'courta_profile_name';
+  static const String profileRoleKey = 'courta_profile_role';
 
   // Responsive layout breakpoints (logical pixels)
   static const double compactBreakpoint = 600;

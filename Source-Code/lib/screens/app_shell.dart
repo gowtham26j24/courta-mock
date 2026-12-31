@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/constants/app_spacing.dart';
 import '../models/nav_destination_item.dart';
+import '../providers/profile_controller.dart';
+import '../providers/progress_controller.dart';
 import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
 import '../utils/responsive.dart';
@@ -19,10 +21,14 @@ class AppShell extends StatefulWidget {
     super.key,
     required this.themeController,
     required this.savedTermsController,
+    required this.progressController,
+    required this.profileController,
   });
 
   final ThemeController themeController;
   final SavedTermsController savedTermsController;
+  final ProgressController progressController;
+  final ProfileController profileController;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -88,7 +94,12 @@ class _AppShellState extends State<AppShell> {
         savedTermsController: widget.savedTermsController,
         onLearnTap: () => _selectTab(1),
       ),
-      SettingsScreen(themeController: widget.themeController),
+      SettingsScreen(
+        themeController: widget.themeController,
+        profileController: widget.profileController,
+        progressController: widget.progressController,
+        savedTermsController: widget.savedTermsController,
+      ),
     ];
 
     final content = IndexedStack(index: _selectedIndex, children: pages);

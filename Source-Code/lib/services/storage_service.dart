@@ -52,4 +52,18 @@ class StorageService {
   /// Persists quiz score records.
   Future<bool> setQuizScores(List<String> scores) =>
       _prefs.setStringList(AppConstants.quizScoresKey, scores);
+
+  /// Reads the learner's display name.
+  String? getProfileName() => _prefs.getString(AppConstants.profileNameKey);
+
+  /// Persists the learner's display name.
+  Future<bool> setProfileName(String name) =>
+      _prefs.setString(AppConstants.profileNameKey, name);
+
+  /// Reads the learner's role or bio subtitle.
+  String? getProfileRole() => _prefs.getString(AppConstants.profileRoleKey);
+
+  /// Persists the learner's role or bio subtitle.
+  Future<bool> setProfileRole(String role) =>
+      _prefs.setString(AppConstants.profileRoleKey, role);
 }

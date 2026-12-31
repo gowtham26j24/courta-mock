@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
+import '../providers/profile_controller.dart';
 import '../providers/progress_controller.dart';
 import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
@@ -44,6 +45,7 @@ abstract final class AppRoutes {
     required ThemeController themeController,
     required SavedTermsController savedTermsController,
     required ProgressController progressController,
+    required ProfileController profileController,
     bool onboardingCompleted = false,
     Future<void> Function()? onOnboardingComplete,
   }) {
@@ -54,6 +56,8 @@ abstract final class AppRoutes {
           AppShell(
             themeController: themeController,
             savedTermsController: savedTermsController,
+            progressController: progressController,
+            profileController: profileController,
           ),
         );
       case onboarding:

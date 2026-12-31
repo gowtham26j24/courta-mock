@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/constants/app_constants.dart';
+import 'providers/profile_controller.dart';
 import 'providers/progress_controller.dart';
 import 'providers/saved_terms_controller.dart';
 import 'providers/theme_controller.dart';
@@ -14,6 +15,7 @@ class CourtaApp extends StatefulWidget {
     this.themeController,
     this.savedTermsController,
     this.progressController,
+    this.profileController,
     this.initialRoute = AppRoutes.splash,
     this.onboardingCompleted = false,
     this.onOnboardingComplete,
@@ -22,6 +24,7 @@ class CourtaApp extends StatefulWidget {
   final ThemeController? themeController;
   final SavedTermsController? savedTermsController;
   final ProgressController? progressController;
+  final ProfileController? profileController;
   final String initialRoute;
   final bool onboardingCompleted;
   final Future<void> Function()? onOnboardingComplete;
@@ -34,9 +37,11 @@ class _CourtaAppState extends State<CourtaApp> {
   late final ThemeController _themeController;
   late final SavedTermsController _savedTermsController;
   late final ProgressController _progressController;
+  late final ProfileController _profileController;
   late final bool _ownsThemeController;
   late final bool _ownsSavedController;
   late final bool _ownsProgressController;
+  late final bool _ownsProfileController;
   late bool _onboardingCompleted;
 
   @override
@@ -45,10 +50,12 @@ class _CourtaAppState extends State<CourtaApp> {
     _ownsThemeController = widget.themeController == null;
     _ownsSavedController = widget.savedTermsController == null;
     _ownsProgressController = widget.progressController == null;
+    _ownsProfileController = widget.profileController == null;
     _themeController = widget.themeController ?? ThemeController();
     _savedTermsController =
         widget.savedTermsController ?? SavedTermsController();
     _progressController = widget.progressController ?? ProgressController();
+    _profileController = widget.profileController ?? ProfileController();
     _onboardingCompleted = widget.onboardingCompleted;
   }
 
@@ -59,15 +66,10 @@ class _CourtaAppState extends State<CourtaApp> {
 
   @override
   void dispose() {
-    if (_ownsThemeController) {
-      _themeController.dispose();
-    }
-    if (_ownsSavedController) {
-      _savedTermsController.dispose();
-    }
-    if (_ownsProgressController) {
-      _progressController.dispose();
-    }
+    if (_ownsThemeController) _themeController.dispose();
+    if (_ownsSavedController) _savedTermsController.dispose();
+    if (_ownsProgressController) _progressController.dispose();
+    if (_ownsProfileController) _profileController.dispose();
     super.dispose();
   }
 
@@ -88,6 +90,7 @@ class _CourtaAppState extends State<CourtaApp> {
             themeController: _themeController,
             savedTermsController: _savedTermsController,
             progressController: _progressController,
+            profileController: _profileController,
             onboardingCompleted: _onboardingCompleted,
             onOnboardingComplete: _handleOnboardingComplete,
           ),
