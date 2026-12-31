@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/constants/app_constants.dart';
+import 'providers/saved_terms_controller.dart';
 import 'providers/theme_controller.dart';
 import 'routes/app_routes.dart';
 import 'theme/app_theme.dart';
@@ -10,12 +11,14 @@ class CourtaApp extends StatefulWidget {
   const CourtaApp({
     super.key,
     this.themeController,
+    this.savedTermsController,
     this.initialRoute = AppRoutes.splash,
     this.onboardingCompleted = false,
     this.onOnboardingComplete,
   });
 
   final ThemeController? themeController;
+  final SavedTermsController? savedTermsController;
   final String initialRoute;
   final bool onboardingCompleted;
   final Future<void> Function()? onOnboardingComplete;
@@ -26,14 +29,19 @@ class CourtaApp extends StatefulWidget {
 
 class _CourtaAppState extends State<CourtaApp> {
   late final ThemeController _themeController;
-  late final bool _ownsController;
+  late final SavedTermsController _savedTermsController;
+  late final bool _ownsThemeController;
+  late final bool _ownsSavedController;
   late bool _onboardingCompleted;
 
   @override
   void initState() {
     super.initState();
-    _ownsController = widget.themeController == null;
+    _ownsThemeController = widget.themeController == null;
+    _ownsSavedController = widget.savedTermsController == null;
     _themeController = widget.themeController ?? ThemeController();
+    _savedTermsController =
+        widget.savedTermsController ?? SavedTermsController();
     _onboardingCompleted = widget.onboardingCompleted;
   }
 
@@ -44,8 +52,11 @@ class _CourtaAppState extends State<CourtaApp> {
 
   @override
   void dispose() {
-    if (_ownsController) {
+    if (_ownsThemeController) {
       _themeController.dispose();
+    }
+    if (_ownsSavedController) {
+      _savedTermsController.dispose();
     }
     super.dispose();
   }
@@ -65,6 +76,7 @@ class _CourtaAppState extends State<CourtaApp> {
           onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(
             settings,
             themeController: _themeController,
+            savedTermsController: _savedTermsController,
             onboardingCompleted: _onboardingCompleted,
             onOnboardingComplete: _handleOnboardingComplete,
           ),

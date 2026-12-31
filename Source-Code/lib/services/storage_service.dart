@@ -28,4 +28,12 @@ class StorageService {
   /// Persists the onboarding completion flag.
   Future<bool> setOnboardingComplete(bool value) =>
       _prefs.setBool(AppConstants.onboardingCompleteKey, value);
+
+  /// Reads the list of saved/bookmarked term IDs.
+  List<String> getSavedTermIds() =>
+      _prefs.getStringList(AppConstants.savedTermIdsKey) ?? const [];
+
+  /// Persists the list of saved/bookmarked term IDs.
+  Future<bool> setSavedTermIds(List<String> ids) =>
+      _prefs.setStringList(AppConstants.savedTermIdsKey, ids);
 }

@@ -5,8 +5,8 @@ import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_colors.dart';
+import '../utils/navigation_helpers.dart';
 import '../utils/responsive.dart';
-import '../widgets/entry_detail_sheet.dart';
 import '../widgets/responsive_center.dart';
 
 /// Displays all glossary terms or guide entries belonging to a [category].
@@ -190,11 +190,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                                 child: Card(
                                   clipBehavior: Clip.antiAlias,
                                   child: InkWell(
-                                    onTap: () => showEntryDetailSheet(
-                                      context,
-                                      entry: entry,
-                                      accentColor: accent,
-                                    ),
+                                    onTap: () => openTermDetail(context, entry),
                                     child: Padding(
                                       padding: const EdgeInsets.all(
                                         AppSpacing.lg,

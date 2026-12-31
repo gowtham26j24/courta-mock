@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 7 (Court Terms)`
+> **Status:** `In Progress — Prompt 8 (Term Details)`
 
 ---
 
@@ -37,6 +37,12 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 8 — Term Details
+- **Full-Page Detail View (`TermDetailScreen`):** Dedicated screen for every legal term and guide entry featuring a **Definition**, **Simple Explanation**, and **Real-Life Educational Example**.
+- **Working Back & Save Buttons:** Both the app bar and bottom action bar include working **Back** and **Save Term / Saved** buttons with SnackBar confirmation.
+- **Persistent Bookmarks (`SavedTermsController`):** Saved terms are persisted locally via `SharedPreferences` (`StorageService`) and automatically appear inside the **Saved** bottom navigation tab, where users can open or unsave them.
+- **Connected Everywhere:** Tapping any term from **Home**, **Court Terms**, **Category Detail**, or **Saved** navigates to `/term-detail`.
+
 ### Prompt 7 — Court Terms
 - **Dedicated Terminology Page (`CourtTermsScreen`):** Alphabetized A–Z list of important legal words (`Affidavit`, `Defendant`, `Jurisdiction`, `Plaintiff`, `Subpoena`, `Verdict`) with simple meanings, live search, and tag filter chips (`All`, `Document`, `Role`, `Authority`, `Order`, `Decision`).
 - **Detailed Explanations:** Tapping any term opens `showEntryDetailSheet` with its full plain-language explanation and real-world example.
@@ -100,6 +106,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── nav_destination_item.dart # Adaptive navigation item model
 │   │   │   └── onboarding_page_item.dart # Onboarding slide data model
 │   │   ├── providers/
+│   │   │   ├── saved_terms_controller.dart # Persisted bookmarked term IDs
 │   │   │   └── theme_controller.dart     # Light/dark/system theme state
 │   │   ├── routes/
 │   │   │   └── app_routes.dart           # Centralized route configuration
@@ -113,6 +120,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── saved_screen.dart         # Saved tab: bookmarked items view
 │   │   │   ├── category_detail_screen.dart # Filterable category entries
 │   │   │   ├── court_terms_screen.dart   # A–Z searchable court terminology page
+│   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed

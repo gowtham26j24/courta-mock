@@ -4,7 +4,7 @@ import '../core/constants/app_spacing.dart';
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
 import '../theme/app_colors.dart';
-import '../widgets/entry_detail_sheet.dart';
+import '../utils/navigation_helpers.dart';
 import '../widgets/responsive_center.dart';
 
 /// Dedicated Court Terminology page with search, tag chips, and detailed sheets.
@@ -202,11 +202,7 @@ class _CourtTermsScreenState extends State<CourtTermsScreen> {
                             Icons.chevron_right_rounded,
                             color: colors.onSurfaceVariant,
                           ),
-                          onTap: () => showEntryDetailSheet(
-                            context,
-                            entry: term,
-                            accentColor: accent,
-                          ),
+                          onTap: () => openTermDetail(context, term),
                         ),
                       ),
                     ),

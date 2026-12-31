@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data/courta_data.dart';
 import '../models/learning_item.dart';
+import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
 import '../screens/app_shell.dart';
 import '../screens/category_detail_screen.dart';
@@ -10,6 +11,7 @@ import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/scenarios_screen.dart';
 import '../screens/splash_screen.dart';
+import '../screens/term_detail_screen.dart';
 
 /// Centralized route names and transitions for top-level navigation.
 abstract final class AppRoutes {
@@ -18,12 +20,14 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String categoryDetail = '/category';
   static const String courtTerms = '/court-terms';
+  static const String termDetail = '/term-detail';
   static const String quiz = '/quiz';
   static const String scenarios = '/scenarios';
 
   static Route<dynamic> onGenerateRoute(
     RouteSettings settings, {
     required ThemeController themeController,
+    required SavedTermsController savedTermsController,
     bool onboardingCompleted = false,
     Future<void> Function()? onOnboardingComplete,
   }) {
@@ -31,7 +35,10 @@ abstract final class AppRoutes {
       case home:
         return _buildFadeScaleRoute(
           settings,
-          AppShell(themeController: themeController),
+          AppShell(
+            themeController: themeController,
+            savedTermsController: savedTermsController,
+          ),
         );
       case onboarding:
         return _buildFadeScaleRoute(
@@ -50,6 +57,17 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const CourtTermsScreen(),
+        );
+      case termDetail:
+        final entry = settings.arguments is LearningEntry
+            ? settings.arguments! as LearningEntry
+            : CourtaData.termOfTheDay;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => TermDetailScreen(
+            entry: entry,
+            savedTermsController: savedTermsController,
+          ),
         );
       case quiz:
         return MaterialPageRoute<void>(

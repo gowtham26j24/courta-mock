@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/constants/app_spacing.dart';
 import '../models/nav_destination_item.dart';
+import '../providers/saved_terms_controller.dart';
 import '../providers/theme_controller.dart';
 import '../utils/responsive.dart';
 import '../widgets/courta_logo.dart';
@@ -14,9 +15,14 @@ import 'settings_screen.dart';
 
 /// Adaptive root shell with 5 tabs: Home, Learn, Practice, Saved, and Profile.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.themeController});
+  const AppShell({
+    super.key,
+    required this.themeController,
+    required this.savedTermsController,
+  });
 
   final ThemeController themeController;
+  final SavedTermsController savedTermsController;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -78,7 +84,10 @@ class _AppShellState extends State<AppShell> {
       ),
       const ExploreScreen(),
       const PracticeScreen(),
-      SavedScreen(onLearnTap: () => _selectTab(1)),
+      SavedScreen(
+        savedTermsController: widget.savedTermsController,
+        onLearnTap: () => _selectTab(1),
+      ),
       SettingsScreen(themeController: widget.themeController),
     ];
 

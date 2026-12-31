@@ -12,6 +12,14 @@ void openCategory(BuildContext context, LearningCategory category) {
   );
 }
 
+/// Opens the full detail page for a [LearningEntry].
+void openTermDetail(BuildContext context, LearningEntry entry) {
+  Navigator.of(context).pushNamed(
+    AppRoutes.termDetail,
+    arguments: entry,
+  );
+}
+
 /// Opens the screen corresponding to a [LearningShortcut].
 void openShortcut(BuildContext context, LearningShortcut shortcut) {
   switch (shortcut.target) {

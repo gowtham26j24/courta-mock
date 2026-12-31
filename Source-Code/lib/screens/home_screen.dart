@@ -10,7 +10,6 @@ import '../theme/app_colors.dart';
 import '../utils/navigation_helpers.dart';
 import '../utils/responsive.dart';
 import '../widgets/courta_logo.dart';
-import '../widgets/entry_detail_sheet.dart';
 import '../widgets/responsive_center.dart';
 import '../widgets/section_header.dart';
 
@@ -211,11 +210,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   // Term of the day spotlight
                   _TermSpotlightCard(
                     entry: CourtaData.termOfTheDay,
-                    onReadMore: () => showEntryDetailSheet(
-                      context,
-                      entry: CourtaData.termOfTheDay,
-                      accentColor: colors.primary,
-                    ),
+                    onReadMore: () =>
+                        openTermDetail(context, CourtaData.termOfTheDay),
                     onOpenGlossary: () => openCategory(
                       context,
                       CourtaData.categoryById(CourtaData.legalTermsId),
@@ -673,11 +669,7 @@ class _SearchResultsSection extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => showEntryDetailSheet(
-                    context,
-                    entry: entry,
-                    accentColor: accent,
-                  ),
+                  onTap: () => openTermDetail(context, entry),
                 ),
               ),
             );
