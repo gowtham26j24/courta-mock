@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 6 (Court Categories)`
+> **Status:** `In Progress — Prompt 7 (Court Terms)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 7 — Court Terms
+- **Dedicated Terminology Page (`CourtTermsScreen`):** Alphabetized A–Z list of important legal words (`Affidavit`, `Defendant`, `Jurisdiction`, `Plaintiff`, `Subpoena`, `Verdict`) with simple meanings, live search, and tag filter chips (`All`, `Document`, `Role`, `Authority`, `Order`, `Decision`).
+- **Detailed Explanations:** Tapping any term opens `showEntryDetailSheet` with its full plain-language explanation and real-world example.
+- **Route Wiring:** Registered `/court-terms` in `AppRoutes` and connected the **Glossary A–Z** shortcut directly to `CourtTermsScreen`.
+
 ### Prompt 6 — Court Categories
 - **Five Structured Categories (`CourtaData`):**
   1. **Court Basics** — Civil vs. criminal cases, courtroom roles, and levels of courts.
@@ -107,6 +112,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── practice_screen.dart      # Practice tab: quiz & scenarios hub
 │   │   │   ├── saved_screen.dart         # Saved tab: bookmarked items view
 │   │   │   ├── category_detail_screen.dart # Filterable category entries
+│   │   │   ├── court_terms_screen.dart   # A–Z searchable court terminology page
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios
 │   │   │   ├── activity_screen.dart      # Legacy empty-state activity feed

@@ -16,10 +16,7 @@ void openCategory(BuildContext context, LearningCategory category) {
 void openShortcut(BuildContext context, LearningShortcut shortcut) {
   switch (shortcut.target) {
     case ShortcutTarget.glossary:
-      openCategory(
-        context,
-        CourtaData.categoryById(CourtaData.legalTermsId),
-      );
+      Navigator.of(context).pushNamed(AppRoutes.courtTerms);
     case ShortcutTarget.awareness:
       openCategory(
         context,
