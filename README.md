@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 9 (Search Function)`
+> **Status:** `In Progress — Prompt 10 (Legal Rights)`
 
 ---
 
@@ -37,6 +37,11 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 10 — Legal Rights
+- **Educational Rights Page (`LegalRightsScreen`):** Introduces core citizen legal protections in simple English (`Right to a Fair Hearing`, `Presumption of Innocence`, `Access to Legal Aid`).
+- **Working Topic Cards:** Every card opens `TermDetailScreen` with its full definition, simple explanation, real-life example, and persistent save button.
+- **Practice Links & Route Wiring:** Registered `/legal-rights` in `AppRoutes`, connected the **Legal Rights Guide** shortcut, and added quick actions to **Daily Quiz** and **Case Scenarios**.
+
 ### Prompt 9 — Search Function
 - **Shared Keyword Search (`CourtaData.searchEntries`):** Matches court terms and guides by **name**, **tag**, **description**, or **example keywords** (case-insensitive).
 - **Live Results & No-Results State:** Both **Home** and **Court Terms** display real-time matching results with a clear button, result count, and a friendly no-results message with search suggestions when nothing matches.
@@ -124,6 +129,7 @@ This initial setup milestone establishes the application foundation: brand-ready
 │   │   │   ├── saved_screen.dart         # Saved tab: bookmarked items view
 │   │   │   ├── category_detail_screen.dart # Filterable category entries
 │   │   │   ├── court_terms_screen.dart   # A–Z searchable court terminology page
+│   │   │   ├── legal_rights_screen.dart  # Citizen legal rights educational page
 │   │   │   ├── term_detail_screen.dart   # Detailed term view with back & save
 │   │   │   ├── quiz_screen.dart          # Interactive Daily Quiz
 │   │   │   ├── scenarios_screen.dart     # Guided Case Scenarios

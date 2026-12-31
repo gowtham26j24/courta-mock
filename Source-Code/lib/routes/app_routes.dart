@@ -7,6 +7,7 @@ import '../providers/theme_controller.dart';
 import '../screens/app_shell.dart';
 import '../screens/category_detail_screen.dart';
 import '../screens/court_terms_screen.dart';
+import '../screens/legal_rights_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/scenarios_screen.dart';
@@ -20,6 +21,7 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String categoryDetail = '/category';
   static const String courtTerms = '/court-terms';
+  static const String legalRights = '/legal-rights';
   static const String termDetail = '/term-detail';
   static const String quiz = '/quiz';
   static const String scenarios = '/scenarios';
@@ -57,6 +59,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const CourtTermsScreen(),
+        );
+      case legalRights:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const LegalRightsScreen(),
         );
       case termDetail:
         final entry = settings.arguments is LearningEntry

@@ -26,10 +26,7 @@ void openShortcut(BuildContext context, LearningShortcut shortcut) {
     case ShortcutTarget.glossary:
       Navigator.of(context).pushNamed(AppRoutes.courtTerms);
     case ShortcutTarget.awareness:
-      openCategory(
-        context,
-        CourtaData.categoryById(CourtaData.rightsId),
-      );
+      Navigator.of(context).pushNamed(AppRoutes.legalRights);
     case ShortcutTarget.quiz:
       Navigator.of(context).pushNamed(AppRoutes.quiz);
     case ShortcutTarget.scenarios:
