@@ -93,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Navigator.of(context).pushNamed(AppRoutes.quiz),
                   onBrowseGlossary: () => openCategory(
                     context,
-                    CourtaData.categoryById(CourtaData.courtTermsId),
+                    CourtaData.categoryById(CourtaData.legalTermsId),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     onOpenGlossary: () => openCategory(
                       context,
-                      CourtaData.categoryById(CourtaData.courtTermsId),
+                      CourtaData.categoryById(CourtaData.legalTermsId),
                     ),
                   ),
                 ],

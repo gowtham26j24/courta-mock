@@ -18,12 +18,12 @@ void openShortcut(BuildContext context, LearningShortcut shortcut) {
     case ShortcutTarget.glossary:
       openCategory(
         context,
-        CourtaData.categoryById(CourtaData.courtTermsId),
+        CourtaData.categoryById(CourtaData.legalTermsId),
       );
     case ShortcutTarget.awareness:
       openCategory(
         context,
-        CourtaData.categoryById(CourtaData.legalAwarenessId),
+        CourtaData.categoryById(CourtaData.rightsId),
       );
     case ShortcutTarget.quiz:
       Navigator.of(context).pushNamed(AppRoutes.quiz);

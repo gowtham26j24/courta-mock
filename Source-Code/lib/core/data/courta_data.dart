@@ -5,55 +5,97 @@ import '../../theme/app_colors.dart';
 
 /// Curated offline-first educational content powering Courta.
 abstract final class CourtaData {
-  static const String courtTermsId = 'court-terms';
-  static const String legalAwarenessId = 'legal-awareness';
-  static const String courtProceduresId = 'court-procedures';
-  static const String rightsDutiesId = 'rights-duties';
+  static const String courtBasicsId = 'court-basics';
+  static const String legalTermsId = 'legal-terms';
+  static const String rightsId = 'rights';
+  static const String responsibilitiesId = 'responsibilities';
+  static const String courtProcedureId = 'court-procedure';
 
   static const List<LearningCategory> categories = [
     LearningCategory(
-      id: courtTermsId,
-      title: 'Court Terms',
+      id: courtBasicsId,
+      title: 'Court Basics',
+      subtitle: 'Types & courtroom roles',
+      icon: Icons.account_balance_rounded,
+      accentColor: AppColors.primary,
+      summary:
+          'Understand how courts are structured, the difference between civil and criminal cases, and the key roles inside a courtroom.',
+    ),
+    LearningCategory(
+      id: legalTermsId,
+      title: 'Legal Terms',
       subtitle: 'Plain-language glossary',
       icon: Icons.gavel_rounded,
-      accentColor: AppColors.primary,
+      accentColor: AppColors.secondary,
       summary:
           'Essential courtroom vocabulary explained clearly with real-world examples so hearings and legal notices are easy to follow.',
     ),
     LearningCategory(
-      id: legalAwarenessId,
-      title: 'Legal Awareness',
-      subtitle: 'Everyday protections',
-      icon: Icons.balance_rounded,
-      accentColor: AppColors.secondary,
-      summary:
-          'Core legal literacy concepts that help citizens stay informed, spot misinformation, and seek timely legal support.',
-    ),
-    LearningCategory(
-      id: courtProceduresId,
-      title: 'Court Procedures',
-      subtitle: 'How cases progress',
-      icon: Icons.account_balance_outlined,
-      accentColor: AppColors.accent,
-      summary:
-          'A step-by-step look at how disputes and trials move from filing through evidence, arguments, and final judgment.',
-    ),
-    LearningCategory(
-      id: rightsDutiesId,
-      title: 'Rights & Duties',
-      subtitle: 'Civic essentials',
+      id: rightsId,
+      title: 'Rights',
+      subtitle: 'Core legal protections',
       icon: Icons.shield_outlined,
       accentColor: AppColors.success,
       summary:
-          'Key rights protecting individuals in legal settings alongside civic responsibilities that uphold a fair justice system.',
+          'Fundamental rights that protect individuals before, during, and after legal proceedings, including fair hearings and legal aid.',
+    ),
+    LearningCategory(
+      id: responsibilitiesId,
+      title: 'Responsibilities',
+      subtitle: 'Civic & courtroom duties',
+      icon: Icons.handshake_outlined,
+      accentColor: AppColors.accent,
+      summary:
+          'Civic duties that keep the justice system fair and reliable, from respecting court orders to giving truthful testimony.',
+    ),
+    LearningCategory(
+      id: courtProcedureId,
+      title: 'Court Procedure',
+      subtitle: 'How cases progress',
+      icon: Icons.route_outlined,
+      accentColor: AppColors.primary,
+      summary:
+          'A step-by-step look at how disputes and trials move from filing and notice through evidence, hearings, and final judgment.',
     ),
   ];
 
   static const List<LearningEntry> entries = [
-    // Court Terms
+    // Court Basics
+    LearningEntry(
+      id: 'basic-civil-vs-criminal',
+      categoryId: courtBasicsId,
+      title: 'Civil vs. Criminal Cases',
+      tag: 'Overview',
+      description:
+          'Civil cases resolve disputes between people or organizations, while criminal cases address offenses against public law.',
+      example:
+          'A rental deposit disagreement is a civil matter; theft investigated by the state is a criminal matter.',
+    ),
+    LearningEntry(
+      id: 'basic-courtroom-roles',
+      categoryId: courtBasicsId,
+      title: 'Key Courtroom Roles',
+      tag: 'Roles',
+      description:
+          'Judges oversee fairness and rule on law, lawyers present arguments, clerks manage records, and witnesses share facts.',
+      example:
+          'The court clerk logs every filed document so both parties can review the official case file.',
+    ),
+    LearningEntry(
+      id: 'basic-hierarchy',
+      categoryId: courtBasicsId,
+      title: 'Levels of Courts',
+      tag: 'Structure',
+      description:
+          'Trial courts hear cases first, while appellate and supreme courts review decisions for legal or procedural errors.',
+      example:
+          'If a trial court misreads a statute, a party may request review from a higher appellate court.',
+    ),
+
+    // Legal Terms
     LearningEntry(
       id: 'term-affidavit',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Affidavit',
       tag: 'Document',
       description:
@@ -63,7 +105,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'term-plaintiff',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Plaintiff',
       tag: 'Role',
       description:
@@ -73,7 +115,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'term-defendant',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Defendant',
       tag: 'Role',
       description:
@@ -83,7 +125,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'term-jurisdiction',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Jurisdiction',
       tag: 'Authority',
       description:
@@ -93,7 +135,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'term-subpoena',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Subpoena',
       tag: 'Order',
       description:
@@ -103,7 +145,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'term-verdict',
-      categoryId: courtTermsId,
+      categoryId: legalTermsId,
       title: 'Verdict',
       tag: 'Decision',
       description:
@@ -112,74 +154,10 @@ abstract final class CourtaData {
           'After reviewing all testimony and documents, the court delivered a verdict for the claimant.',
     ),
 
-    // Legal Awareness
-    LearningEntry(
-      id: 'aware-legal-aid',
-      categoryId: legalAwarenessId,
-      title: 'Free Legal Aid',
-      tag: 'Support',
-      description:
-          'Public legal assistance available to eligible individuals who cannot afford private legal representation.',
-      example:
-          'A citizen facing a tenancy dispute contacts the local legal services office for guidance.',
-    ),
-    LearningEntry(
-      id: 'aware-consumer-rights',
-      categoryId: legalAwarenessId,
-      title: 'Consumer Protection',
-      tag: 'Everyday Law',
-      description:
-          'Rules safeguarding buyers against defective goods, unfair pricing, and misleading advertisements.',
-      example:
-          'Keeping purchase receipts makes it much easier to file a complaint over a faulty appliance.',
-    ),
-    LearningEntry(
-      id: 'aware-written-records',
-      categoryId: legalAwarenessId,
-      title: 'Keeping Written Records',
-      tag: 'Best Practice',
-      description:
-          'Dated contracts, messages, and receipts serve as reliable proof if a disagreement escalates later.',
-      example:
-          'Saving rental agreement emails helps clarify deposit refund terms when moving out.',
-    ),
-
-    // Court Procedures
-    LearningEntry(
-      id: 'proc-filing',
-      categoryId: courtProceduresId,
-      title: '1. Filing & Notice',
-      tag: 'Stage 1',
-      description:
-          'A case begins when a formal complaint is filed and the opposing party receives official notice.',
-      example:
-          'Notice gives the other party a fair chance to prepare a response and gather documents.',
-    ),
-    LearningEntry(
-      id: 'proc-evidence',
-      categoryId: courtProceduresId,
-      title: '2. Evidence & Hearings',
-      tag: 'Stage 2',
-      description:
-          'Both sides present documents, witness testimony, and legal arguments before the judge.',
-      example:
-          'Each party may ask questions during cross-examination to test the accuracy of statements.',
-    ),
-    LearningEntry(
-      id: 'proc-judgment',
-      categoryId: courtProceduresId,
-      title: '3. Judgment & Appeal',
-      tag: 'Stage 3',
-      description:
-          'The court issues a reasoned judgment; a party who spots a legal error may request review by a higher court.',
-      example:
-          'Appeals must usually be submitted within strict statutory deadlines after the order.',
-    ),
-
-    // Rights & Duties
+    // Rights
     LearningEntry(
       id: 'right-fair-hearing',
-      categoryId: rightsDutiesId,
+      categoryId: rightsId,
       title: 'Right to a Fair Hearing',
       tag: 'Core Right',
       description:
@@ -189,7 +167,7 @@ abstract final class CourtaData {
     ),
     LearningEntry(
       id: 'right-presumption',
-      categoryId: rightsDutiesId,
+      categoryId: rightsId,
       title: 'Presumption of Innocence',
       tag: 'Protection',
       description:
@@ -198,8 +176,20 @@ abstract final class CourtaData {
           'The burden of proof rests with the prosecution rather than the accused person.',
     ),
     LearningEntry(
-      id: 'right-civic-duty',
-      categoryId: rightsDutiesId,
+      id: 'right-legal-aid',
+      categoryId: rightsId,
+      title: 'Access to Legal Aid',
+      tag: 'Support',
+      description:
+          'Eligible individuals who cannot afford private counsel may seek free or subsidized legal representation.',
+      example:
+          'A citizen facing a tenancy dispute contacts the local legal services office for guidance.',
+    ),
+
+    // Responsibilities
+    LearningEntry(
+      id: 'resp-truthful-testimony',
+      categoryId: responsibilitiesId,
       title: 'Truthful Testimony',
       tag: 'Civic Duty',
       description:
@@ -207,13 +197,65 @@ abstract final class CourtaData {
       example:
           'Sharing exact facts helps judges reach fair outcomes based on reliable evidence.',
     ),
+    LearningEntry(
+      id: 'resp-respect-orders',
+      categoryId: responsibilitiesId,
+      title: 'Respecting Court Orders',
+      tag: 'Compliance',
+      description:
+          'Parties involved in a case must comply with lawful orders, deadlines, and courtroom etiquette.',
+      example:
+          'Submitting requested documents on time prevents delays and potential penalties.',
+    ),
+    LearningEntry(
+      id: 'resp-written-records',
+      categoryId: responsibilitiesId,
+      title: 'Keeping Written Records',
+      tag: 'Preparedness',
+      description:
+          'Dated contracts, messages, and receipts serve as reliable proof if a disagreement escalates later.',
+      example:
+          'Saving rental agreement emails helps clarify deposit refund terms when moving out.',
+    ),
+
+    // Court Procedure
+    LearningEntry(
+      id: 'proc-filing',
+      categoryId: courtProcedureId,
+      title: '1. Filing & Notice',
+      tag: 'Stage 1',
+      description:
+          'A case begins when a formal complaint is filed and the opposing party receives official notice.',
+      example:
+          'Notice gives the other party a fair chance to prepare a response and gather documents.',
+    ),
+    LearningEntry(
+      id: 'proc-evidence',
+      categoryId: courtProcedureId,
+      title: '2. Evidence & Hearings',
+      tag: 'Stage 2',
+      description:
+          'Both sides present documents, witness testimony, and legal arguments before the judge.',
+      example:
+          'Each party may ask questions during cross-examination to test the accuracy of statements.',
+    ),
+    LearningEntry(
+      id: 'proc-judgment',
+      categoryId: courtProcedureId,
+      title: '3. Judgment & Appeal',
+      tag: 'Stage 3',
+      description:
+          'The court issues a reasoned judgment; a party who spots a legal error may request review by a higher court.',
+      example:
+          'Appeals must usually be submitted within strict statutory deadlines after the order.',
+    ),
   ];
 
   static const List<LearningShortcut> shortcuts = [
     LearningShortcut(
       id: 'shortcut-glossary',
       title: 'Glossary A–Z',
-      subtitle: 'Quick lookup of court terms & examples',
+      subtitle: 'Quick lookup of legal terms & examples',
       durationLabel: '6 terms',
       icon: Icons.menu_book_rounded,
       accentColor: AppColors.primary,
@@ -358,5 +400,6 @@ abstract final class CourtaData {
   }
 
   /// Featured spotlight term shown on the Home Screen.
-  static LearningEntry get termOfTheDay => entries.first;
+  static LearningEntry get termOfTheDay =>
+      entries.firstWhere((e) => e.categoryId == legalTermsId);
 }

@@ -3,7 +3,7 @@
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.courta`  
 > **Version:** `v1.0.0`  
-> **Status:** `In Progress — Prompt 5 (Bottom Navigation)`
+> **Status:** `In Progress — Prompt 6 (Court Categories)`
 
 ---
 
@@ -37,6 +37,15 @@ This initial setup milestone establishes the application foundation: brand-ready
 - **Working Navigation Controls:** Supports horizontal swiping, tappable animated page indicator dots, **Next**, **Back** (on page 2), **Skip**, and **Get Started** buttons. **Skip** and **Get Started** persist completion via `StorageService` and replace the route with `/home`.
 - **Responsive Layout:** Stacked vertical composition on mobile viewports and balanced side-by-side layout on tablet/desktop viewports (`maxWidth: 960`), with accessible light and dark mode contrast.
 - **Replay Option:** Users can revisit the walkthrough anytime via **Settings → Replay onboarding**.
+### Prompt 6 — Court Categories
+- **Five Structured Categories (`CourtaData`):**
+  1. **Court Basics** — Civil vs. criminal cases, courtroom roles, and levels of courts.
+  2. **Legal Terms** — Plain-language glossary (`Affidavit`, `Plaintiff`, `Defendant`, `Jurisdiction`, `Subpoena`, `Verdict`).
+  3. **Rights** — Fair hearing, presumption of innocence, and access to legal aid.
+  4. **Responsibilities** — Truthful testimony, respecting court orders, and keeping written records.
+  5. **Court Procedure** — Filing & notice, evidence & hearings, and judgment & appeal.
+- **Clickable Content Flow:** Every category card on **Home** and **Learn** opens `CategoryDetailScreen` with inline search filtering and tappable detail sheets showing real-world examples.
+
 ### Prompt 4 — Home Screen
 - **Welcome Banner & Search:** Branded welcome card with quick actions (**Explore glossary**, **Take daily quiz**) and a live search bar filtering court terms, categories, and shortcuts in real time.
 - **Categories & Shortcuts:** Responsive grids for `Court Terms`, `Legal Awareness`, `Court Procedures`, and `Rights & Duties`, plus quick-launch shortcuts (`Glossary A–Z`, `Daily Quiz`, `Case Scenarios`, `Legal Rights Guide`).
